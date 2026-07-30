@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ramifica — simulador de Git para a aula</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="marca">
+      <span class="logo" aria-hidden="true">⎇</span>
+      <h1>Ramifica</h1>
+      <span class="sub">simulador de Git e pull requests</span>
+    </div>
+    <div class="acoes">
+      <label class="campo-cenario">
+        Cenário
+        <select id="cenario" title="Carregar uma situação pré-montada"></select>
+      </label>
+      <button id="desfazer" class="botao" title="Desfaz a última ação (comando ou clique)">↩ Desfazer</button>
+      <button id="refazer" class="botao" title="Refaz a ação que acabou de ser desfeita">↪ Refazer</button>
+      <button id="reiniciar" class="botao" title="Volta o cenário atual ao estado inicial">⟲ Reiniciar</button>
+      <span class="divisor" aria-hidden="true"></span>
+      <button id="novo" class="botao" title="Começa um projeto em folha, sem nenhum commit">✚ Novo</button>
+      <button id="exportar" class="botao" title="Baixa o grafo atual como arquivo JSON">⇩ Exportar</button>
+      <button id="importar" class="botao" title="Carrega um grafo exportado antes">⇧ Importar</button>
+      <input id="arquivo-importar" type="file" accept=".json,application/json" hidden>
+    </div>
+  </header>
+
+  <main class="palco">
+    <!-- ── Repositório local ────────────────────────────────── -->
+    <section class="painel painel-repo painel-local">
+      <div class="painel-titulo">
+        <span class="icone" aria-hidden="true">💻</span>
+        Seu computador
+        <span class="dim">repositório local</span>
+        <span class="painel-botoes">
+          <button class="btn-painel btn-min" data-painel="local" title="Minimizar / restaurar o painel">–</button>
+          <button class="btn-painel btn-max" data-painel="local" title="Maximizar / restaurar o painel">⛶</button>
+        </span>
+      </div>
+      <div class="grafo-scroll" id="scroll-local">
+        <svg id="grafo-local" role="img" aria-label="Grafo de commits do repositório local"></svg>
+      </div>
+      <div id="arquivos" class="arquivos"></div>
+    </section>
+
+    <!-- ── GitHub (origin) ──────────────────────────────────── -->
+    <section class="painel painel-repo painel-github">
+      <div class="painel-titulo">
+        <span class="icone" aria-hidden="true">☁️</span>
+        GitHub · origin
+        <span class="dim">repositório remoto</span>
+        <span class="painel-botoes">
+          <button class="btn-painel btn-min" data-painel="github" title="Minimizar / restaurar o painel">–</button>
+          <button class="btn-painel btn-max" data-painel="github" title="Maximizar / restaurar o painel">⛶</button>
+        </span>
+      </div>
+      <div class="colega-bar">
+        <span class="colega-rotulo">👥 Simular colegas:</span>
+        <button id="colega-commit" class="botao botao-mini"
+                title="Um colega aleatório envia um commit direto na main do GitHub">alguém commitou na main</button>
+        <button id="colega-pr" class="botao botao-mini"
+                title="Um colega aleatório cria uma branch, abre um PR e já faz o merge no GitHub">alguém criou uma feature e mesclou um PR</button>
+      </div>
+      <div class="grafo-scroll" id="scroll-remoto">
+        <svg id="grafo-remoto" role="img" aria-label="Grafo de commits do repositório remoto"></svg>
+      </div>
+
+      <div class="pr-area">
+        <div class="pr-cabecalho">
+          <button id="pr-toggle" class="pr-toggle" aria-expanded="true"
+                  title="Minimizar ou expandir a lista de pull requests">▾</button>
+          <h2>Pull requests <span id="pr-contador" class="pr-contador"></span></h2>
+          <button id="novo-pr" class="botao botao-verde">Novo pull request</button>
+        </div>
+
+        <form id="form-pr" class="form-pr" hidden>
+          <div class="form-pr-branches">
+            <label>base
+              <select id="pr-alvo"></select>
+            </label>
+            <span class="seta-pr" aria-hidden="true">←</span>
+            <label>compare
+              <select id="pr-origem"></select>
+            </label>
+          </div>
+          <input id="pr-titulo" type="text" placeholder="Título do pull request (opcional)"
+                 autocomplete="off" maxlength="80">
+          <p id="pr-erro" class="pr-erro" hidden></p>
+          <div class="form-pr-botoes">
+            <button type="submit" class="botao botao-verde">Criar pull request</button>
+            <button type="button" id="pr-cancelar" class="botao">Cancelar</button>
+          </div>
+        </form>
+
+        <div id="lista-prs" class="lista-prs"></div>
+      </div>
+    </section>
+
+    <!-- ── Terminal ─────────────────────────────────────────── -->
+    <section class="painel painel-terminal" id="painel-terminal">
+      <div class="painel-titulo">
+        <span class="bolinhas" aria-hidden="true"><i></i><i></i><i></i></span>
+        Terminal
+        <span class="dim">digite <code>help</code> para ver os comandos</span>
+        <span class="painel-botoes">
+          <button class="btn-painel btn-min" data-painel="terminal" title="Minimizar / restaurar o painel">–</button>
+          <button class="btn-painel btn-max" data-painel="terminal" title="Maximizar / restaurar o painel">⛶</button>
+        </span>
+      </div>
+      <div id="saida" class="saida" role="log" aria-live="polite"></div>
+      <div class="linha-entrada">
+        <span id="prompt" class="prompt"></span>
+        <input id="entrada" type="text" autocomplete="off" spellcheck="false"
+               aria-label="Digite um comando git" autofocus>
+      </div>
+    </section>
+  </main>
+
+  <div id="dica-commit" class="dica-commit" hidden></div>
+
+  <script src="js/repo.js"></script>
+  <script src="js/commands.js"></script>
+  <script src="js/graph.js"></script>
+  <script src="js/scenarios.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,505 @@
+/* ============================================================
+   Ramifica — simulador de Git para a aula
+   Tema escuro pensado para projetor: contraste alto, fonte mono.
+   ============================================================ */
+
+:root {
+  --fundo: #0d1420;
+  --painel: #141d2c;
+  --superficie-grafo: #101827;
+  --borda: #26344b;
+  --borda-clara: #35476a;
+  --texto: #e8edf5;
+  --texto-2: #9aa7ba;
+  --texto-3: #6b7789;
+  --ambar: #f0b35e;
+  --vermelho: #ff8383;
+  --verde-gh: #238636;
+  --verde-gh-claro: #2ea043;
+  --roxo-gh: #8957e5;
+  --mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+[hidden] { display: none !important; }
+
+html, body { height: 100%; }
+
+body {
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 16px;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  height: 100dvh;
+}
+
+code { font-family: var(--mono); font-size: 0.92em; color: var(--ambar); }
+
+/* ───────────────── topo ───────────────── */
+
+.topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 10px 18px;
+  border-bottom: 1px solid var(--borda);
+}
+
+.marca { display: flex; align-items: baseline; gap: 10px; }
+
+.logo {
+  color: var(--ambar);
+  font-size: 22px;
+  font-family: var(--mono);
+}
+
+.marca h1 {
+  font-family: var(--mono);
+  font-size: 20px;
+  letter-spacing: 2px;
+  text-transform: lowercase;
+}
+
+.marca .sub { color: var(--texto-2); font-size: 13px; }
+
+.acoes { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+.campo-cenario {
+  color: var(--texto-2);
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+select, input[type="text"] {
+  background: var(--fundo);
+  color: var(--texto);
+  border: 1px solid var(--borda-clara);
+  border-radius: 8px;
+  padding: 7px 10px;
+  font-size: 14px;
+  font-family: inherit;
+}
+
+select { max-width: 340px; }
+
+.botao {
+  background: #1d2a41;
+  color: var(--texto);
+  border: 1px solid var(--borda-clara);
+  border-radius: 8px;
+  padding: 7px 14px;
+  font-size: 14px;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.botao:hover { background: #26364f; }
+.botao:active { transform: translateY(1px); }
+
+.botao-verde { background: var(--verde-gh); border-color: var(--verde-gh); color: #fff; font-weight: 600; }
+.botao-verde:hover { background: var(--verde-gh-claro); }
+
+.botao-roxo { background: var(--roxo-gh); border-color: var(--roxo-gh); color: #fff; font-weight: 600; }
+.botao-roxo:hover { background: #9e77ec; }
+
+:focus-visible { outline: 2px solid var(--ambar); outline-offset: 2px; }
+
+.divisor { width: 1px; height: 22px; background: var(--borda-clara); }
+
+/* ───────────────── palco (3 painéis) ───────────────── */
+
+.palco {
+  display: grid;
+  grid-template-columns: minmax(320px, 1fr) minmax(360px, 1.15fr);
+  grid-template-rows: minmax(0, 1.4fr) minmax(220px, 0.9fr);
+  grid-template-areas:
+    "local    github"
+    "terminal terminal";
+  gap: 14px;
+  padding: 14px;
+  min-height: 0;
+}
+
+.painel-local { grid-area: local; }
+.painel-github { grid-area: github; }
+.painel-terminal { grid-area: terminal; }
+
+.painel {
+  background: var(--painel);
+  border: 1px solid var(--borda);
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.painel-titulo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--borda);
+  font-family: var(--mono);
+  font-size: 12.5px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--texto-2);
+}
+
+.painel-titulo .dim { text-transform: none; letter-spacing: 0; color: var(--texto-3); margin-left: auto; font-size: 12px; }
+.painel-titulo .icone { font-size: 15px; }
+
+.bolinhas { display: inline-flex; gap: 5px; margin-right: 4px; }
+.bolinhas i { width: 9px; height: 9px; border-radius: 50%; background: var(--borda-clara); }
+
+/* ── minimizar / maximizar painéis ── */
+
+.painel-botoes { display: inline-flex; gap: 4px; margin-left: 10px; }
+
+.btn-painel {
+  background: transparent;
+  border: none;
+  color: var(--texto-3);
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  line-height: 1;
+  padding: 3px 8px;
+  font-family: var(--mono);
+}
+
+.btn-painel:hover { background: #1d2a41; color: var(--texto); }
+
+.painel-min > :not(.painel-titulo) { display: none !important; }
+.painel-min { align-self: start; }
+.painel-min .painel-titulo { border-bottom: none; cursor: pointer; }
+.painel-min .painel-titulo .dim { display: none; }
+
+.palco.tem-max {
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr;
+  grid-template-areas: "max";
+}
+
+.palco.tem-max .painel { display: none; }
+.palco.tem-max .painel-max { display: flex; grid-area: max; }
+
+/* ───────────────── terminal ───────────────── */
+
+.saida {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 14px;
+  font-family: var(--mono);
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+
+.linha { white-space: pre-wrap; word-break: break-word; }
+.linha-cmd { margin-top: 8px; }
+.linha-ok { color: #ccd6e4; }
+.linha-erro { color: var(--vermelho); }
+.linha-dica { color: var(--texto-3); }
+.linha-info { color: var(--ambar); }
+.linha-verde { color: #57d873; }
+.linha-vermelho { color: var(--vermelho); }
+
+.p-user { color: #6fdd8b; }
+.p-caminho { color: #6cb2ff; }
+.p-sep { color: var(--texto-2); }
+.p-branch { font-weight: 700; }
+
+.linha-entrada {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-top: 1px solid var(--borda);
+  font-family: var(--mono);
+  font-size: 14.5px;
+}
+
+.prompt { white-space: nowrap; }
+
+#entrada {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: var(--texto);
+  font-family: var(--mono);
+  font-size: 14.5px;
+  caret-color: var(--ambar);
+}
+
+#entrada:focus { outline: none; }
+
+/* ───────────────── barra "simular colega" ───────────────── */
+
+.colega-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--borda);
+}
+
+.colega-rotulo { color: var(--texto-2); font-size: 13px; }
+
+.botao-mini { padding: 4px 10px; font-size: 13px; }
+
+/* ───────────────── grafos ───────────────── */
+
+.grafo-scroll {
+  flex: 1;
+  overflow: auto;
+  background:
+    radial-gradient(circle at 1px 1px, #1a2436 1px, transparent 1px) 0 0 / 26px 26px,
+    var(--superficie-grafo);
+  min-height: 0;
+}
+
+.grafo-scroll svg { display: block; }
+
+.grafo-vazio { fill: var(--texto-3); font-family: var(--mono); font-size: 14px; }
+
+.arestas line, .arestas path { stroke-width: 2.5; }
+
+.no circle { stroke-width: 2.5; }
+
+.no-id {
+  fill: var(--texto);
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.no-id-merge { fill: #0d1420; }
+
+.no-novo {
+  animation: aparecer 0.5s cubic-bezier(0.2, 1.4, 0.4, 1);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes aparecer { from { transform: scale(0); opacity: 0; } }
+
+.marcador-head {
+  fill: var(--ambar);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  dominant-baseline: central;
+}
+
+.etiqueta-texto-branch {
+  fill: #0d1420;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.etiqueta-remota-caixa {
+  fill: transparent;
+  stroke: var(--texto-3);
+  stroke-width: 1.2;
+  stroke-dasharray: 3 3;
+}
+
+.etiqueta-texto-remota {
+  fill: var(--texto-2);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+/* ───────────────── área de trabalho (arquivos) ───────────────── */
+
+.arquivos {
+  border-top: 1px solid var(--borda);
+  padding: 8px 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  min-height: 37px;
+  align-items: center;
+}
+
+.arq {
+  padding: 3px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.arq-mod { background: #3d2430; color: #ff9d9d; }
+.arq-stage { background: #1d3b28; color: #57d873; }
+
+.arq-vazio { color: var(--texto-3); }
+
+/* ───────────────── tooltip dos commits ───────────────── */
+
+.dica-commit {
+  position: fixed;
+  z-index: 20;
+  max-width: 360px;
+  background: #1d2a41;
+  border: 1px solid var(--borda-clara);
+  border-radius: 10px;
+  padding: 9px 12px;
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.5;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+}
+
+.dica-commit-titulo { color: var(--ambar); font-weight: 700; }
+.dica-commit-arqs { color: var(--texto-2); font-size: 12px; margin-top: 2px; }
+
+.no { cursor: pointer; }
+.no:hover circle { stroke-width: 4; }
+
+/* ───────────────── pull requests ───────────────── */
+
+.pr-area {
+  border-top: 1px solid var(--borda);
+  max-height: 46%;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.pr-cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px 8px;
+}
+
+.pr-cabecalho h2 {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--texto-2);
+  flex: 1;
+}
+
+.pr-contador { text-transform: none; letter-spacing: 0; color: var(--texto-3); }
+
+.pr-toggle {
+  background: transparent;
+  border: none;
+  color: var(--texto-2);
+  font-size: 14px;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+
+.pr-toggle:hover { background: #1d2a41; color: var(--texto); }
+
+.pr-chevron { margin-left: auto; color: var(--texto-3); font-size: 12px; }
+
+.pr-card .pr-linha1 { cursor: pointer; }
+.pr-compacto { padding-top: 7px; padding-bottom: 7px; opacity: 0.85; }
+
+.form-pr {
+  margin: 0 14px 10px;
+  padding: 12px;
+  border: 1px solid var(--borda-clara);
+  border-radius: 10px;
+  background: var(--fundo);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.form-pr-branches {
+  display: flex;
+  align-items: end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.form-pr-branches label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--texto-2);
+}
+
+.seta-pr { color: var(--texto-2); padding-bottom: 9px; font-size: 16px; }
+
+.pr-erro { color: var(--vermelho); font-size: 13.5px; }
+
+.form-pr-botoes { display: flex; gap: 8px; }
+
+.lista-prs { overflow-y: auto; padding: 0 14px 14px; display: flex; flex-direction: column; gap: 10px; }
+
+.pr-vazio { color: var(--texto-3); font-size: 14px; padding: 4px 2px 10px; }
+
+.pr-card {
+  border: 1px solid var(--borda-clara);
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: var(--fundo);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pr-linha1 { display: flex; align-items: center; gap: 10px; }
+
+.pr-titulo { font-weight: 600; font-size: 15px; }
+
+.pr-linha2 { color: var(--texto-2); font-size: 13.5px; }
+
+.pr-badge {
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.pr-badge-aberto { background: #1d3b28; color: #57d873; }
+.pr-badge-merged { background: #322450; color: #b99cf5; }
+.pr-badge-fechado { background: #2c3547; color: var(--texto-2); }
+
+.pr-acoes { display: flex; gap: 8px; margin-top: 4px; }
+
+/* ───────────────── responsivo / acessibilidade ───────────────── */
+
+@media (max-width: 1080px) {
+  .palco {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+    grid-template-areas: "local" "github" "terminal";
+    grid-auto-rows: minmax(320px, auto);
+    overflow-y: auto;
+  }
+  body { height: auto; min-height: 100dvh; }
+  .painel { min-height: 340px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .no-novo { animation: none; }
+}

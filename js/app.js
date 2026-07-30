@@ -171,17 +171,67 @@ function executar(comando) {
   rolarTerminal();
 }
 
+/* ---------------- autocompletar ---------------- */
+
+const CHAVE_AUTOCOMPLETE = 'ramifica-autocomplete';
+const chkAutocomplete = el('autocomplete-chk');
+let autocompleteAtivo = true;
+try { autocompleteAtivo = localStorage.getItem(CHAVE_AUTOCOMPLETE) !== '0'; } catch (e) {}
+chkAutocomplete.checked = autocompleteAtivo;
+let sugestaoAtual = null;
+
+chkAutocomplete.addEventListener('change', () => {
+  autocompleteAtivo = chkAutocomplete.checked;
+  try { localStorage.setItem(CHAVE_AUTOCOMPLETE, autocompleteAtivo ? '1' : '0'); } catch (e) {}
+  atualizarFantasma();
+  entrada.focus();
+});
+
+function atualizarFantasma() {
+  sugestaoAtual = autocompleteAtivo && estado ? sugerirAutocomplete(estado, entrada.value) : null;
+  el('fantasma-digitado').textContent = entrada.value;
+  el('fantasma-resto').textContent = sugestaoAtual ? sugestaoAtual.slice(entrada.value.length) : '';
+}
+
+entrada.addEventListener('input', atualizarFantasma);
+
+/* ---------------- destacar meus commits ---------------- */
+
+const CHAVE_MEUS = 'ramifica-destacar-meus';
+const chkMeus = el('meus-chk');
+let destacarMeus = false;
+try { destacarMeus = localStorage.getItem(CHAVE_MEUS) === '1'; } catch (e) {}
+chkMeus.checked = destacarMeus;
+document.body.classList.toggle('destacar-meus', destacarMeus);
+
+chkMeus.addEventListener('change', () => {
+  destacarMeus = chkMeus.checked;
+  document.body.classList.toggle('destacar-meus', destacarMeus);
+  try { localStorage.setItem(CHAVE_MEUS, destacarMeus ? '1' : '0'); } catch (e) {}
+});
+
 entrada.addEventListener('keydown', (ev) => {
   if (ev.key === 'Enter') {
     executar(entrada.value);
     entrada.value = '';
+    atualizarFantasma();
+  } else if (ev.key === 'Tab') {
+    if (autocompleteAtivo) {
+      ev.preventDefault();
+      if (sugestaoAtual) {
+        entrada.value = sugestaoAtual;
+        atualizarFantasma();
+      }
+    }
   } else if (ev.key === 'ArrowUp') {
     ev.preventDefault();
     if (posHistorico > 0) entrada.value = historico[--posHistorico];
+    atualizarFantasma();
   } else if (ev.key === 'ArrowDown') {
     ev.preventDefault();
     if (posHistorico < historico.length - 1) entrada.value = historico[++posHistorico];
     else { posHistorico = historico.length; entrada.value = ''; }
+    atualizarFantasma();
   }
 });
 
@@ -581,6 +631,8 @@ el('arquivo-importar').addEventListener('change', (ev) => {
 /* ---------------- minimizar / maximizar painéis ---------------- */
 
 const layoutPaineis = { min: { local: false, github: false, terminal: false }, max: null };
+/* tamanhos escolhidos arrastando os divisores (null = padrão do CSS) */
+const tamanhos = { colunaPct: null, terminalPx: null };
 
 function atualizarLayout() {
   const palco = document.querySelector('.palco');
@@ -600,12 +652,71 @@ function atualizarLayout() {
     return;
   }
   const m = layoutPaineis.min;
-  palco.style.gridTemplateColumns =
-    m.local && m.github ? '1fr 1fr' : m.local ? '300px 1fr' : m.github ? '1fr 300px' : '';
-  palco.style.gridTemplateRows =
-    m.local && m.github ? (m.terminal ? 'auto auto' : 'auto 1fr')
-      : m.terminal ? 'minmax(0, 1fr) auto' : '';
+  const G = '14px'; // trilha dos divisores
+
+  if (m.local && m.github) palco.style.gridTemplateColumns = `1fr ${G} 1fr`;
+  else if (m.local) palco.style.gridTemplateColumns = `300px ${G} 1fr`;
+  else if (m.github) palco.style.gridTemplateColumns = `1fr ${G} 300px`;
+  else if (tamanhos.colunaPct !== null) {
+    palco.style.gridTemplateColumns =
+      `minmax(240px, ${tamanhos.colunaPct}fr) ${G} minmax(240px, ${100 - tamanhos.colunaPct}fr)`;
+  } else palco.style.gridTemplateColumns = '';
+
+  if (m.local && m.github) palco.style.gridTemplateRows = m.terminal ? `auto ${G} auto` : `auto ${G} 1fr`;
+  else if (m.terminal) palco.style.gridTemplateRows = `minmax(0, 1fr) ${G} auto`;
+  else if (tamanhos.terminalPx !== null) {
+    palco.style.gridTemplateRows = `minmax(0, 1fr) ${G} ${tamanhos.terminalPx}px`;
+  } else palco.style.gridTemplateRows = '';
 }
+
+/* ---- arrastar os divisores para redimensionar ---- */
+
+function ligarArraste(gutter, eixo) {
+  gutter.addEventListener('pointerdown', (ev) => {
+    if (layoutPaineis.max) return;
+    if (eixo === 'h' && layoutPaineis.min.terminal) return;
+    if (eixo === 'v' && (layoutPaineis.min.local || layoutPaineis.min.github)) return;
+    ev.preventDefault();
+    gutter.setPointerCapture(ev.pointerId);
+    gutter.classList.add('arrastando');
+    document.body.classList.add('redimensionando', 'redimensionando-' + eixo);
+    const palco = document.querySelector('.palco');
+
+    const aoMover = (mv) => {
+      const r = palco.getBoundingClientRect();
+      if (eixo === 'v') {
+        const pct = ((mv.clientX - r.left) / r.width) * 100;
+        tamanhos.colunaPct = Math.min(78, Math.max(22, pct));
+      } else {
+        const px = r.bottom - 14 - mv.clientY;
+        tamanhos.terminalPx = Math.min(r.height - 220, Math.max(110, px));
+      }
+      atualizarLayout();
+    };
+    const aoSoltar = () => {
+      gutter.classList.remove('arrastando');
+      document.body.classList.remove('redimensionando', 'redimensionando-' + eixo);
+      gutter.removeEventListener('pointermove', aoMover);
+      gutter.removeEventListener('pointerup', aoSoltar);
+    };
+    gutter.addEventListener('pointermove', aoMover);
+    gutter.addEventListener('pointerup', aoSoltar);
+  });
+}
+
+ligarArraste(el('gutter-v'), 'v');
+ligarArraste(el('gutter-h'), 'h');
+
+/* Ctrl/Cmd + J abre e colapsa o terminal. */
+document.addEventListener('keydown', (ev) => {
+  if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 'j') {
+    ev.preventDefault();
+    if (layoutPaineis.max === 'terminal') layoutPaineis.max = null;
+    else layoutPaineis.min.terminal = !layoutPaineis.min.terminal;
+    atualizarLayout();
+    if (!layoutPaineis.min.terminal) entrada.focus();
+  }
+});
 
 document.querySelectorAll('.btn-painel').forEach((botao) => {
   botao.addEventListener('click', (ev) => {

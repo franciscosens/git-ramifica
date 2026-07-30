@@ -12,7 +12,10 @@ A tela tem três painéis:
 1. **Seu computador** — o grafo do repositório local, com `HEAD →`, as branches,
    as referências `origin/...` (tracejadas) e, no rodapé, a área de trabalho
    (arquivos modificados e no stage). Passe o mouse sobre um commit para ver a
-   mensagem e os arquivos dele.
+   mensagem, o autor e os arquivos dele. A chave **"👤 meus commits"** no
+   título realça os commits feitos por você e apaga os dos colegas, nos dois
+   grafos (preferência salva no navegador); o `git log` também assina os
+   commits alheios com "— por Ana".
 2. **GitHub · origin** — o grafo do repositório remoto e o painel de
    **Pull requests**, com botões como no site (criar, fazer merge, fechar).
    A barra **"Simular colegas"** faz outra pessoa agir direto no remoto:
@@ -62,6 +65,15 @@ sem bloquear.
   do PR, ou minimize o terminal quando for só discutir o grafo; clicar no
   título de um painel minimizado o restaura.
 - **Histórico**: seta ↑/↓ no terminal repete comandos.
+- **Autocompletar** (ligado por padrão, chave "⇥ autocompletar" no título do
+  Terminal, preferência salva no navegador): sugere o resto do comando em
+  cinza enquanto se digita — subcomandos do git, nomes de branches no
+  `checkout`/`merge`/`branch -d`, arquivos no `git add`, `origin` no push.
+  **Tab** aceita a sugestão, como num terminal de verdade.
+- **Ctrl/Cmd + J** mostra e esconde o terminal (como no VS Code).
+- **Redimensionar arrastando**: os divisores entre os painéis (entre os dois
+  grafos, e entre os grafos e o terminal) podem ser arrastados para ajustar
+  os tamanhos; o tracinho acende ao passar o mouse.
 - **Links prontos para a demonstração**: a URL pode carregar cenário e comandos:
 
   ```

@@ -82,11 +82,12 @@ function criarCommit(estado, repo, pais, msg, branch, arquivos = []) {
   return id;
 }
 
-/* Commit na branch atual do repositório local. */
+/* Commit na branch atual do repositório local — sempre seu. */
 function commitar(estado, msg, arquivos = []) {
   const repo = estado.local;
   const ponta = repo.branches[repo.head];
   const id = criarCommit(estado, repo, ponta ? [ponta] : [], msg, repo.head, arquivos);
+  repo.commits[id].autor = 'você';
   repo.branches[repo.head] = id;
   return id;
 }
@@ -117,6 +118,7 @@ function mesclar(estado, repo, pontaAtual, pontaOutra, branchAlvo, msg) {
     return { tipo: 'fast-forward', id: pontaOutra };
   }
   const id = criarCommit(estado, repo, [pontaAtual, pontaOutra], msg, branchAlvo);
+  repo.commits[id].autor = 'você'; // quem mescla é quem está no comando (a colega sobrescreve)
   repo.branches[branchAlvo] = id;
   return { tipo: 'merge', id };
 }
@@ -216,6 +218,7 @@ function mesclarPR(estado, pr) {
     `Merge pull request #${pr.numero} (${pr.origem} → ${pr.alvo})`,
     pr.alvo
   );
+  r.commits[id].autor = 'você';
   r.branches[pr.alvo] = id;
   pr.estado = 'merged';
   pr.commitMerge = id;

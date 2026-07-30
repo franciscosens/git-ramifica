@@ -36,6 +36,9 @@
         <span class="icone" aria-hidden="true">💻</span>
         Seu computador
         <span class="dim">repositório local</span>
+        <label class="chave-toggle" title="Realça os seus commits nos dois grafos; os dos colegas ficam apagados">
+          <input type="checkbox" id="meus-chk"> 👤 meus commits
+        </label>
         <span class="painel-botoes">
           <button class="btn-painel btn-min" data-painel="local" title="Minimizar / restaurar o painel">–</button>
           <button class="btn-painel btn-max" data-painel="local" title="Maximizar / restaurar o painel">⛶</button>
@@ -46,6 +49,9 @@
       </div>
       <div id="arquivos" class="arquivos"></div>
     </section>
+
+    <div class="gutter gutter-v" id="gutter-v" title="Arraste para redimensionar" aria-hidden="true"></div>
+    <div class="gutter gutter-h" id="gutter-h" title="Arraste para redimensionar" aria-hidden="true"></div>
 
     <!-- ── GitHub (origin) ──────────────────────────────────── -->
     <section class="painel painel-repo painel-github">
@@ -106,6 +112,9 @@
         <span class="bolinhas" aria-hidden="true"><i></i><i></i><i></i></span>
         Terminal
         <span class="dim">digite <code>help</code> para ver os comandos</span>
+        <label class="chave-autocomplete" title="Sugere o resto do comando enquanto você digita — aceite com Tab">
+          <input type="checkbox" id="autocomplete-chk"> ⇥ autocompletar
+        </label>
         <span class="painel-botoes">
           <button class="btn-painel btn-min" data-painel="terminal" title="Minimizar / restaurar o painel">–</button>
           <button class="btn-painel btn-max" data-painel="terminal" title="Maximizar / restaurar o painel">⛶</button>
@@ -114,8 +123,11 @@
       <div id="saida" class="saida" role="log" aria-live="polite"></div>
       <div class="linha-entrada">
         <span id="prompt" class="prompt"></span>
-        <input id="entrada" type="text" autocomplete="off" spellcheck="false"
-               aria-label="Digite um comando git" autofocus>
+        <div class="entrada-wrap">
+          <div class="fantasma" aria-hidden="true"><span id="fantasma-digitado"></span><span id="fantasma-resto"></span></div>
+          <input id="entrada" type="text" autocomplete="off" spellcheck="false"
+                 aria-label="Digite um comando git" autofocus>
+        </div>
       </div>
     </section>
   </main>

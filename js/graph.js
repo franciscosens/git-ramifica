@@ -110,8 +110,9 @@ function desenharGrafo(repo, svg, opcoes = {}) {
     const cor = corDaLane(laneDe(repo, c.branch));
     const ehMerge = c.pais.length > 1;
     const novo = opcoes.novos && opcoes.novos.has(c.id) ? ' no-novo' : '';
+    const meu = !c.autor || c.autor === 'você' ? ' no-meu' : '';
     const arqs = (c.arquivos || []).join(', ');
-    nos += `<g class="no${novo}" data-id="${c.id}" data-msg="${escaparXml(c.msg)}"` +
+    nos += `<g class="no${novo}${meu}" data-id="${c.id}" data-msg="${escaparXml(c.msg)}"` +
       ` data-arqs="${escaparXml(arqs)}"${c.autor ? ` data-autor="${escaparXml(c.autor)}"` : ''}` +
       `${ehMerge ? ' data-merge="1"' : ''}>` +
       `<circle cx="${x}" cy="${y}" r="${G.RAIO}" fill="${ehMerge ? cor : 'var(--superficie-grafo)'}" stroke="${cor}"/>` +

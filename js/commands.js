@@ -243,7 +243,9 @@ function executarComando(estado, linhaDigitada) {
           if (ponta === id) decoracoes.push(ref);
         }
         const deco = decoracoes.length ? ` (${decoracoes.join(', ')})` : '';
-        ok(`${id}${deco}  ${local.commits[id].msg}`);
+        const c = local.commits[id];
+        const quem = c.autor && c.autor !== 'você' ? `  — por ${c.autor}` : '';
+        ok(`${id}${deco}  ${c.msg}${quem}`);
       }
       return feito(false);
     }
@@ -366,6 +368,47 @@ const ARQUIVOS_EXEMPLO = ['index.html', 'style.css', 'app.js', 'README.md', 'men
 /* Conventional Commits: "tipo: descrição" ou "tipo(escopo): descrição" */
 const PADRAO_COMMIT = /^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\([^)]+\))?!?: .+/;
 
+/* ---------------- autocompletar ---------------- */
+
+const SUBCOMANDOS_GIT = ['add', 'branch', 'checkout', 'commit', 'fetch', 'log', 'merge', 'pull', 'push', 'status', 'switch'];
+
+/* Devolve a linha completada (ou null) para o que foi digitado até agora. */
+function sugerirAutocomplete(estado, texto) {
+  if (!texto || /\s$/.test(texto)) return null;
+  const tokens = texto.split(/\s+/);
+  const parcial = tokens[tokens.length - 1];
+  if (parcial.startsWith('-')) return null;
+
+  let candidatos = [];
+  if (tokens.length === 1) {
+    candidatos = ['git', 'editar', 'help', 'clear'];
+  } else if (tokens[0] === 'git' && tokens.length === 2) {
+    candidatos = SUBCOMANDOS_GIT;
+  } else if (tokens[0] === 'git') {
+    const sub = tokens[1];
+    const anterior = tokens[tokens.length - 2];
+    if (anterior === '-b' || anterior === '-c') return null; // nome novo: não há o que sugerir
+    if (sub === 'checkout' || sub === 'switch') {
+      candidatos = Object.keys(estado.local.branches);
+    } else if (sub === 'merge') {
+      candidatos = Object.keys(estado.local.branches).concat(Object.keys(estado.local.refsRemotas));
+    } else if (sub === 'branch' && (anterior === '-d' || anterior === '-D')) {
+      candidatos = Object.keys(estado.local.branches);
+    } else if (sub === 'add') {
+      candidatos = estado.arquivos.modificados.concat(estado.arquivos.stage);
+    } else if (sub === 'push' && tokens.length === 3) {
+      candidatos = ['origin'];
+    } else if (sub === 'push' && tokens.length === 4) {
+      candidatos = Object.keys(estado.local.branches);
+    }
+  } else if (tokens[0] === 'editar' && tokens.length === 2) {
+    candidatos = ARQUIVOS_EXEMPLO;
+  }
+
+  const achado = candidatos.find((c) => c.startsWith(parcial) && c !== parcial);
+  return achado ? texto + achado.slice(parcial.length) : null;
+}
+
 const TEXTO_AJUDA = [
   { texto: 'Comandos disponíveis neste simulador:', tipo: 'info' },
   { texto: '  editar [arquivo]           simula uma alteração num arquivo', tipo: 'ok' },
@@ -384,6 +427,8 @@ const TEXTO_AJUDA = [
   { texto: '  git fetch                  baixa novidades (sem mesclar)', tipo: 'ok' },
   { texto: '  git pull                   fetch + merge das novidades', tipo: 'ok' },
   { texto: '  clear                      limpa o terminal', tipo: 'ok' },
+  { texto: '  Tab                        aceita a sugestão do autocompletar', tipo: 'ok' },
+  { texto: '  Ctrl/Cmd + J               mostra ou esconde o terminal', tipo: 'ok' },
   { texto: 'Padrão de commits: "tipo: descrição" — feat, fix, docs, style, refactor, test, chore.', tipo: 'info' },
   { texto: 'Pull requests: use o painel "GitHub · origin", como no site de verdade.', tipo: 'info' },
 ];

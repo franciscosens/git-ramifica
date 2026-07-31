@@ -1,0 +1,114 @@
+{
+  "v": 1,
+  "estado": {
+    "contador": 4,
+    "prContador": 0,
+    "local": {
+      "commits": {
+        "C1": {
+          "id": "C1",
+          "ordem": 1,
+          "pais": [],
+          "msg": "chore: início do projeto",
+          "branch": "main",
+          "arquivos": [],
+          "autor": "você"
+        },
+        "C2": {
+          "id": "C2",
+          "ordem": 2,
+          "pais": [
+            "C1"
+          ],
+          "msg": "feat: adiciona a página inicial",
+          "branch": "main",
+          "arquivos": [],
+          "autor": "você"
+        },
+        "C3": {
+          "id": "C3",
+          "ordem": 3,
+          "pais": [
+            "C2"
+          ],
+          "msg": "feat: cria a tela de login",
+          "branch": "feature-login",
+          "arquivos": [],
+          "autor": "você"
+        },
+        "C4": {
+          "id": "C4",
+          "ordem": 4,
+          "pais": [
+            "C3"
+          ],
+          "msg": "feat: valida usuário e senha",
+          "branch": "feature-login",
+          "arquivos": [],
+          "autor": "você"
+        }
+      },
+      "branches": {
+        "main": "C2",
+        "feature-login": "C4"
+      },
+      "lanes": {
+        "main": 0,
+        "feature-login": 1
+      },
+      "head": "feature-login",
+      "refsRemotas": {
+        "origin/main": "C2"
+      }
+    },
+    "remoto": {
+      "commits": {
+        "C1": {
+          "id": "C1",
+          "ordem": 1,
+          "pais": [],
+          "msg": "chore: início do projeto",
+          "branch": "main",
+          "arquivos": [],
+          "autor": "você"
+        },
+        "C2": {
+          "id": "C2",
+          "ordem": 2,
+          "pais": [
+            "C1"
+          ],
+          "msg": "feat: adiciona a página inicial",
+          "branch": "main",
+          "arquivos": [],
+          "autor": "você"
+        }
+      },
+      "branches": {
+        "main": "C2"
+      },
+      "lanes": {
+        "main": 0
+      },
+      "head": null,
+      "refsRemotas": {}
+    },
+    "prs": [],
+    "arquivos": {
+      "modificados": [],
+      "stage": []
+    },
+    "exercicio": {
+      "titulo": "4 · O fluxo completo do pull request",
+      "objetivo": "Levar a feature-login até a main do jeito profissional: com PR.",
+      "tarefas": [
+        "Publique a branch feature-login com git push.",
+        "No painel GitHub, abra um PR (base main ← compare feature-login).",
+        "Faça o merge do PR pelo painel.",
+        "Volte para a main e traga o resultado com git pull.",
+        "Apague a branch que já cumpriu o papel: git branch -d feature-login."
+      ],
+      "dica": "o merge acontece no GitHub — o git pull traz o resultado para o seu computador."
+    }
+  }
+}

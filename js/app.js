@@ -619,7 +619,13 @@ el('arquivo-importar').addEventListener('change', (ev) => {
         seletorCenario.value = dados.cenario;
       }
       imprimir(`⇧ grafo importado de "${arquivo.name}".`, 'info');
+      if (estado.exercicio) {
+        for (const l of formatarExercicio(estado.exercicio)) imprimir(l.texto, l.tipo);
+        imprimir('digite exercicio a qualquer momento para rever o enunciado.', 'dica');
+      }
       render(false);
+      rolarParaFim('scroll-local');
+      rolarParaFim('scroll-remoto');
     } catch (e) {
       imprimir(`não consegui importar "${arquivo.name}" — o arquivo não parece um grafo do Ramifica.`, 'erro');
     }

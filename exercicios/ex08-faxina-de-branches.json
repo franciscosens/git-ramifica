@@ -1,0 +1,220 @@
+{
+  "v": 1,
+  "estado": {
+    "contador": 8,
+    "prContador": 0,
+    "local": {
+      "commits": {
+        "C1": {
+          "id": "C1",
+          "ordem": 1,
+          "pais": [],
+          "msg": "chore: início do projeto",
+          "branch": "main",
+          "arquivos": [],
+          "autor": "você"
+        },
+        "C2": {
+          "id": "C2",
+          "ordem": 2,
+          "pais": [
+            "C1"
+          ],
+          "msg": "feat: adiciona a página inicial",
+          "branch": "main",
+          "arquivos": [],
+          "autor": "você"
+        },
+        "C3": {
+          "id": "C3",
+          "ordem": 3,
+          "pais": [
+            "C2"
+          ],
+          "msg": "feat: tela antiga de perfil",
+          "branch": "feature-antiga",
+          "arquivos": [],
+          "autor": "você"
+        },
+        "C4": {
+          "id": "C4",
+          "ordem": 4,
+          "pais": [
+            "C3"
+          ],
+          "msg": "feat: edição do perfil",
+          "branch": "feature-antiga",
+          "arquivos": [],
+          "autor": "você"
+        },
+        "C5": {
+          "id": "C5",
+          "ordem": 5,
+          "pais": [
+            "C2"
+          ],
+          "msg": "docs: melhora o guia de instalação",
+          "branch": "main",
+          "arquivos": [],
+          "autor": "você"
+        },
+        "C6": {
+          "id": "C6",
+          "ordem": 6,
+          "pais": [
+            "C5",
+            "C4"
+          ],
+          "msg": "Merge da branch 'feature-antiga' em 'main'",
+          "branch": "main",
+          "arquivos": [],
+          "autor": "você"
+        },
+        "C7": {
+          "id": "C7",
+          "ordem": 7,
+          "pais": [
+            "C6"
+          ],
+          "msg": "fix: remove aviso no console",
+          "branch": "fix-velho",
+          "arquivos": [],
+          "autor": "você"
+        },
+        "C8": {
+          "id": "C8",
+          "ordem": 8,
+          "pais": [
+            "C7"
+          ],
+          "msg": "chore: testa ideia nova de layout",
+          "branch": "experimento",
+          "arquivos": [],
+          "autor": "você"
+        }
+      },
+      "branches": {
+        "main": "C7",
+        "feature-antiga": "C4",
+        "fix-velho": "C7",
+        "experimento": "C8"
+      },
+      "lanes": {
+        "main": 0,
+        "feature-antiga": 1,
+        "fix-velho": 2,
+        "experimento": 3
+      },
+      "head": "main",
+      "refsRemotas": {
+        "origin/main": "C7"
+      }
+    },
+    "remoto": {
+      "commits": {
+        "C1": {
+          "id": "C1",
+          "ordem": 1,
+          "pais": [],
+          "msg": "chore: início do projeto",
+          "branch": "main",
+          "arquivos": [],
+          "autor": "você"
+        },
+        "C2": {
+          "id": "C2",
+          "ordem": 2,
+          "pais": [
+            "C1"
+          ],
+          "msg": "feat: adiciona a página inicial",
+          "branch": "main",
+          "arquivos": [],
+          "autor": "você"
+        },
+        "C3": {
+          "id": "C3",
+          "ordem": 3,
+          "pais": [
+            "C2"
+          ],
+          "msg": "feat: tela antiga de perfil",
+          "branch": "feature-antiga",
+          "arquivos": [],
+          "autor": "você"
+        },
+        "C4": {
+          "id": "C4",
+          "ordem": 4,
+          "pais": [
+            "C3"
+          ],
+          "msg": "feat: edição do perfil",
+          "branch": "feature-antiga",
+          "arquivos": [],
+          "autor": "você"
+        },
+        "C5": {
+          "id": "C5",
+          "ordem": 5,
+          "pais": [
+            "C2"
+          ],
+          "msg": "docs: melhora o guia de instalação",
+          "branch": "main",
+          "arquivos": [],
+          "autor": "você"
+        },
+        "C6": {
+          "id": "C6",
+          "ordem": 6,
+          "pais": [
+            "C5",
+            "C4"
+          ],
+          "msg": "Merge da branch 'feature-antiga' em 'main'",
+          "branch": "main",
+          "arquivos": [],
+          "autor": "você"
+        },
+        "C7": {
+          "id": "C7",
+          "ordem": 7,
+          "pais": [
+            "C6"
+          ],
+          "msg": "fix: remove aviso no console",
+          "branch": "fix-velho",
+          "arquivos": [],
+          "autor": "você"
+        }
+      },
+      "branches": {
+        "main": "C7"
+      },
+      "lanes": {
+        "main": 0,
+        "feature-antiga": 1,
+        "fix-velho": 2
+      },
+      "head": null,
+      "refsRemotas": {}
+    },
+    "prs": [],
+    "arquivos": {
+      "modificados": [],
+      "stage": []
+    },
+    "exercicio": {
+      "titulo": "8 · Faxina de branches",
+      "objetivo": "O projeto acumulou branches — descubra quais podem ser apagadas com segurança.",
+      "tarefas": [
+        "Liste as branches com git branch e olhe o grafo.",
+        "Apague as que já foram mescladas com git branch -d.",
+        "Tente apagar a experimento com -d. Por que o git recusou?",
+        "Decida: mesclar a experimento ou forçar com git branch -D?"
+      ],
+      "dica": "o -d minúsculo é o seguro: só apaga o que já está na main."
+    }
+  }
+}

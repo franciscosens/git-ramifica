@@ -1,0 +1,137 @@
+{
+  "v": 1,
+  "estado": {
+    "contador": 6,
+    "prContador": 0,
+    "local": {
+      "commits": {
+        "C1": {
+          "id": "C1",
+          "ordem": 1,
+          "pais": [],
+          "msg": "chore: início do projeto",
+          "branch": "main",
+          "arquivos": [],
+          "autor": "você"
+        },
+        "C2": {
+          "id": "C2",
+          "ordem": 2,
+          "pais": [
+            "C1"
+          ],
+          "msg": "feat: adiciona a página inicial",
+          "branch": "main",
+          "arquivos": [],
+          "autor": "você"
+        },
+        "C3": {
+          "id": "C3",
+          "ordem": 3,
+          "pais": [
+            "C2"
+          ],
+          "msg": "feat: cria a galeria de fotos",
+          "branch": "feature-galeria",
+          "arquivos": [],
+          "autor": "você"
+        },
+        "C4": {
+          "id": "C4",
+          "ordem": 4,
+          "pais": [
+            "C3"
+          ],
+          "msg": "feat: zoom nas fotos da galeria",
+          "branch": "feature-galeria",
+          "arquivos": [],
+          "autor": "você"
+        },
+        "C5": {
+          "id": "C5",
+          "ordem": 5,
+          "pais": [
+            "C2"
+          ],
+          "msg": "fix: corrige o título da página",
+          "branch": "main",
+          "arquivos": [],
+          "autor": "você"
+        },
+        "C6": {
+          "id": "C6",
+          "ordem": 6,
+          "pais": [
+            "C5"
+          ],
+          "msg": "fix: troca o favicon",
+          "branch": "ajuste-rapido",
+          "arquivos": [],
+          "autor": "você"
+        }
+      },
+      "branches": {
+        "main": "C5",
+        "feature-galeria": "C4",
+        "ajuste-rapido": "C6"
+      },
+      "lanes": {
+        "main": 0,
+        "feature-galeria": 1,
+        "ajuste-rapido": 2
+      },
+      "head": "main",
+      "refsRemotas": {
+        "origin/main": "C2"
+      }
+    },
+    "remoto": {
+      "commits": {
+        "C1": {
+          "id": "C1",
+          "ordem": 1,
+          "pais": [],
+          "msg": "chore: início do projeto",
+          "branch": "main",
+          "arquivos": [],
+          "autor": "você"
+        },
+        "C2": {
+          "id": "C2",
+          "ordem": 2,
+          "pais": [
+            "C1"
+          ],
+          "msg": "feat: adiciona a página inicial",
+          "branch": "main",
+          "arquivos": [],
+          "autor": "você"
+        }
+      },
+      "branches": {
+        "main": "C2"
+      },
+      "lanes": {
+        "main": 0
+      },
+      "head": null,
+      "refsRemotas": {}
+    },
+    "prs": [],
+    "arquivos": {
+      "modificados": [],
+      "stage": []
+    },
+    "exercicio": {
+      "titulo": "7 · Fast-forward × commit de merge",
+      "objetivo": "Descobrir por que alguns merges criam commit e outros não.",
+      "tarefas": [
+        "Na main, rode git merge ajuste-rapido. O que o terminal disse?",
+        "Agora rode git merge feature-galeria. O que aconteceu de diferente?",
+        "Explique com suas palavras: quando o git precisa criar um commit de merge?",
+        "Faça a faxina (git branch -d) e publique a main com git push."
+      ],
+      "dica": "compare no grafo: um merge moveu um ponteiro, o outro criou uma bolinha nova com dois pais."
+    }
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "v": 1,
+  "estado": {
+    "contador": 2,
+    "prContador": 0,
+    "local": {
+      "commits": {
+        "C1": {
+          "id": "C1",
+          "ordem": 1,
+          "pais": [],
+          "msg": "chore: início do projeto",
+          "branch": "main",
+          "arquivos": [],
+          "autor": "você"
+        },
+        "C2": {
+          "id": "C2",
+          "ordem": 2,
+          "pais": [
+            "C1"
+          ],
+          "msg": "feat: adiciona a página inicial",
+          "branch": "main",
+          "arquivos": [],
+          "autor": "você"
+        }
+      },
+      "branches": {
+        "main": "C2"
+      },
+      "lanes": {
+        "main": 0
+      },
+      "head": "main",
+      "refsRemotas": {
+        "origin/main": "C2"
+      }
+    },
+    "remoto": {
+      "commits": {
+        "C1": {
+          "id": "C1",
+          "ordem": 1,
+          "pais": [],
+          "msg": "chore: início do projeto",
+          "branch": "main",
+          "arquivos": [],
+          "autor": "você"
+        },
+        "C2": {
+          "id": "C2",
+          "ordem": 2,
+          "pais": [
+            "C1"
+          ],
+          "msg": "feat: adiciona a página inicial",
+          "branch": "main",
+          "arquivos": [],
+          "autor": "você"
+        }
+      },
+      "branches": {
+        "main": "C2"
+      },
+      "lanes": {
+        "main": 0
+      },
+      "head": null,
+      "refsRemotas": {}
+    },
+    "prs": [],
+    "arquivos": {
+      "modificados": [],
+      "stage": []
+    },
+    "exercicio": {
+      "titulo": "3 · A primeira branch",
+      "objetivo": "Trabalhar numa novidade sem mexer na main.",
+      "tarefas": [
+        "Crie e entre na branch feature-contato (git checkout -b).",
+        "Faça 2 commits nela (use editar + git add + git commit).",
+        "Volte para a main e rode git log: cadê seus commits?",
+        "Volte para a feature-contato e confira o git log de novo."
+      ],
+      "dica": "repare no grafo: a branch nova ganha uma coluna e uma cor próprias."
+    }
+  }
+}

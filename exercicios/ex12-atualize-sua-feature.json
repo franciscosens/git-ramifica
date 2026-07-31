@@ -1,0 +1,148 @@
+{
+  "v": 1,
+  "estado": {
+    "contador": 6,
+    "prContador": 1,
+    "local": {
+      "commits": {
+        "C1": {
+          "id": "C1",
+          "ordem": 1,
+          "pais": [],
+          "msg": "chore: início do projeto",
+          "branch": "main",
+          "arquivos": [],
+          "autor": "você"
+        },
+        "C2": {
+          "id": "C2",
+          "ordem": 2,
+          "pais": [
+            "C1"
+          ],
+          "msg": "feat: adiciona a página inicial",
+          "branch": "main",
+          "arquivos": [],
+          "autor": "você"
+        },
+        "C3": {
+          "id": "C3",
+          "ordem": 3,
+          "pais": [
+            "C2"
+          ],
+          "msg": "feat: cria a página de perfil",
+          "branch": "feature-perfil",
+          "arquivos": [],
+          "autor": "você"
+        },
+        "C4": {
+          "id": "C4",
+          "ordem": 4,
+          "pais": [
+            "C3"
+          ],
+          "msg": "feat: upload da foto de perfil",
+          "branch": "feature-perfil",
+          "arquivos": [],
+          "autor": "você"
+        }
+      },
+      "branches": {
+        "main": "C2",
+        "feature-perfil": "C4"
+      },
+      "lanes": {
+        "main": 0,
+        "feature-perfil": 1
+      },
+      "head": "feature-perfil",
+      "refsRemotas": {
+        "origin/main": "C2"
+      }
+    },
+    "remoto": {
+      "commits": {
+        "C1": {
+          "id": "C1",
+          "ordem": 1,
+          "pais": [],
+          "msg": "chore: início do projeto",
+          "branch": "main",
+          "arquivos": [],
+          "autor": "você"
+        },
+        "C2": {
+          "id": "C2",
+          "ordem": 2,
+          "pais": [
+            "C1"
+          ],
+          "msg": "feat: adiciona a página inicial",
+          "branch": "main",
+          "arquivos": [],
+          "autor": "você"
+        },
+        "C5": {
+          "id": "C5",
+          "ordem": 5,
+          "pais": [
+            "C2"
+          ],
+          "msg": "feat: gera avatar padrão",
+          "branch": "feature-avatar",
+          "arquivos": [],
+          "autor": "Carla"
+        },
+        "C6": {
+          "id": "C6",
+          "ordem": 6,
+          "pais": [
+            "C2",
+            "C5"
+          ],
+          "msg": "Merge pull request #1 (feature-avatar → main)",
+          "branch": "main",
+          "arquivos": [],
+          "autor": "Carla"
+        }
+      },
+      "branches": {
+        "main": "C6",
+        "feature-avatar": "C5"
+      },
+      "lanes": {
+        "main": 0,
+        "feature-avatar": 1
+      },
+      "head": null,
+      "refsRemotas": {}
+    },
+    "prs": [
+      {
+        "numero": 1,
+        "origem": "feature-avatar",
+        "alvo": "main",
+        "titulo": "Avatar dos usuários",
+        "autor": "Carla",
+        "estado": "merged",
+        "commitMerge": "C6"
+      }
+    ],
+    "arquivos": {
+      "modificados": [],
+      "stage": []
+    },
+    "exercicio": {
+      "titulo": "12 · Atualize sua feature antes do PR",
+      "objetivo": "A main do GitHub andou enquanto você trabalhava — atualize sua branch antes de abrir o PR.",
+      "tarefas": [
+        "Você está na feature-perfil. Atualize a main local: git checkout main e git pull.",
+        "Volte para a feature-perfil e traga a main para ela: git merge main.",
+        "Publique a branch com git push e abra o PR (base main ← compare feature-perfil).",
+        "Mescle o PR, volte para a main, git pull e apague a branch."
+      ],
+      "dica": "uma feature atualizada com a main gera um PR sem sustos para quem revisa."
+    }
+  }
+}

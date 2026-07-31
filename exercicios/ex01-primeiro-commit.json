@@ -1,0 +1,42 @@
+{
+  "v": 1,
+  "estado": {
+    "contador": 0,
+    "prContador": 0,
+    "local": {
+      "commits": {},
+      "branches": {},
+      "lanes": {
+        "main": 0
+      },
+      "head": "main",
+      "refsRemotas": {}
+    },
+    "remoto": {
+      "commits": {},
+      "branches": {},
+      "lanes": {},
+      "head": null,
+      "refsRemotas": {}
+    },
+    "prs": [],
+    "arquivos": {
+      "modificados": [
+        "index.html"
+      ],
+      "stage": []
+    },
+    "exercicio": {
+      "titulo": "1 · O primeiro commit",
+      "objetivo": "Registrar a primeira versão do projeto e publicá-la no GitHub.",
+      "tarefas": [
+        "Veja a situação do projeto com git status.",
+        "Leve o arquivo alterado para o stage com git add.",
+        "Faça o commit com mensagem no padrão (ex.: chore: início do projeto).",
+        "Publique no GitHub com git push.",
+        "Confira no grafo: o commit deve aparecer nos dois painéis."
+      ],
+      "dica": "o ciclo é sempre: editar → git add → git commit → git push."
+    }
+  }
+}

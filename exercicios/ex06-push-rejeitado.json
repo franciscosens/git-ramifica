@@ -1,0 +1,111 @@
+{
+  "v": 1,
+  "estado": {
+    "contador": 4,
+    "prContador": 0,
+    "local": {
+      "commits": {
+        "C1": {
+          "id": "C1",
+          "ordem": 1,
+          "pais": [],
+          "msg": "chore: início do projeto",
+          "branch": "main",
+          "arquivos": [],
+          "autor": "você"
+        },
+        "C2": {
+          "id": "C2",
+          "ordem": 2,
+          "pais": [
+            "C1"
+          ],
+          "msg": "feat: adiciona a página inicial",
+          "branch": "main",
+          "arquivos": [],
+          "autor": "você"
+        },
+        "C4": {
+          "id": "C4",
+          "ordem": 4,
+          "pais": [
+            "C2"
+          ],
+          "msg": "style: ajusta o menu do site",
+          "branch": "main",
+          "arquivos": [],
+          "autor": "você"
+        }
+      },
+      "branches": {
+        "main": "C4"
+      },
+      "lanes": {
+        "main": 0
+      },
+      "head": "main",
+      "refsRemotas": {
+        "origin/main": "C2"
+      }
+    },
+    "remoto": {
+      "commits": {
+        "C1": {
+          "id": "C1",
+          "ordem": 1,
+          "pais": [],
+          "msg": "chore: início do projeto",
+          "branch": "main",
+          "arquivos": [],
+          "autor": "você"
+        },
+        "C2": {
+          "id": "C2",
+          "ordem": 2,
+          "pais": [
+            "C1"
+          ],
+          "msg": "feat: adiciona a página inicial",
+          "branch": "main",
+          "arquivos": [],
+          "autor": "você"
+        },
+        "C3": {
+          "id": "C3",
+          "ordem": 3,
+          "pais": [
+            "C2"
+          ],
+          "msg": "fix: corrige o cabeçalho do site",
+          "branch": "main",
+          "arquivos": [],
+          "autor": "Ana"
+        }
+      },
+      "branches": {
+        "main": "C3"
+      },
+      "lanes": {
+        "main": 0
+      },
+      "head": null,
+      "refsRemotas": {}
+    },
+    "prs": [],
+    "arquivos": {
+      "modificados": [],
+      "stage": []
+    },
+    "exercicio": {
+      "titulo": "6 · O push rejeitado",
+      "objetivo": "Você e a Ana commitaram ao mesmo tempo — resolva o conflito de histórias.",
+      "tarefas": [
+        "Tente enviar seu commit com git push. Leia o erro com calma.",
+        "Traga o trabalho da Ana com git pull (vai nascer um commit de merge).",
+        "Agora sim: git push.",
+        "Olhe o losango no grafo: as duas histórias se juntaram."
+      ],
+      "dica": "o git nunca apaga trabalho dos outros — por isso o push é rejeitado."
+    }
+  }
+}

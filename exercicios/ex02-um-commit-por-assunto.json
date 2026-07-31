@@ -1,0 +1,92 @@
+{
+  "v": 1,
+  "estado": {
+    "contador": 2,
+    "prContador": 0,
+    "local": {
+      "commits": {
+        "C1": {
+          "id": "C1",
+          "ordem": 1,
+          "pais": [],
+          "msg": "chore: início do projeto",
+          "branch": "main",
+          "arquivos": [],
+          "autor": "você"
+        },
+        "C2": {
+          "id": "C2",
+          "ordem": 2,
+          "pais": [
+            "C1"
+          ],
+          "msg": "feat: adiciona a página inicial",
+          "branch": "main",
+          "arquivos": [],
+          "autor": "você"
+        }
+      },
+      "branches": {
+        "main": "C2"
+      },
+      "lanes": {
+        "main": 0
+      },
+      "head": "main",
+      "refsRemotas": {
+        "origin/main": "C2"
+      }
+    },
+    "remoto": {
+      "commits": {
+        "C1": {
+          "id": "C1",
+          "ordem": 1,
+          "pais": [],
+          "msg": "chore: início do projeto",
+          "branch": "main",
+          "arquivos": [],
+          "autor": "você"
+        },
+        "C2": {
+          "id": "C2",
+          "ordem": 2,
+          "pais": [
+            "C1"
+          ],
+          "msg": "feat: adiciona a página inicial",
+          "branch": "main",
+          "arquivos": [],
+          "autor": "você"
+        }
+      },
+      "branches": {
+        "main": "C2"
+      },
+      "lanes": {
+        "main": 0
+      },
+      "head": null,
+      "refsRemotas": {}
+    },
+    "prs": [],
+    "arquivos": {
+      "modificados": [
+        "menu.css",
+        "app.js"
+      ],
+      "stage": []
+    },
+    "exercicio": {
+      "titulo": "2 · Um commit por assunto",
+      "objetivo": "Dois arquivos mudaram por motivos diferentes — cada um merece o próprio commit.",
+      "tarefas": [
+        "Veja os dois arquivos alterados com git status.",
+        "Adicione SÓ o menu.css e commite (style: ...).",
+        "Depois adicione o app.js e commite (feat: ...).",
+        "Envie os dois commits de uma vez com git push."
+      ],
+      "dica": "git add <arquivo> escolhe o que entra no próximo commit."
+    }
+  }
+}

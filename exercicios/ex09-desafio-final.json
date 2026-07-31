@@ -1,0 +1,194 @@
+{
+  "v": 1,
+  "estado": {
+    "contador": 7,
+    "prContador": 2,
+    "local": {
+      "commits": {
+        "C1": {
+          "id": "C1",
+          "ordem": 1,
+          "pais": [],
+          "msg": "chore: início do projeto",
+          "branch": "main",
+          "arquivos": [],
+          "autor": "você"
+        },
+        "C2": {
+          "id": "C2",
+          "ordem": 2,
+          "pais": [
+            "C1"
+          ],
+          "msg": "feat: adiciona a página inicial",
+          "branch": "main",
+          "arquivos": [],
+          "autor": "você"
+        },
+        "C3": {
+          "id": "C3",
+          "ordem": 3,
+          "pais": [
+            "C2"
+          ],
+          "msg": "feat: cria a tela de login",
+          "branch": "feature-login",
+          "arquivos": [],
+          "autor": "você"
+        },
+        "C4": {
+          "id": "C4",
+          "ordem": 4,
+          "pais": [
+            "C3"
+          ],
+          "msg": "feat: valida usuário e senha",
+          "branch": "feature-login",
+          "arquivos": [],
+          "autor": "você"
+        }
+      },
+      "branches": {
+        "main": "C2",
+        "feature-login": "C4"
+      },
+      "lanes": {
+        "main": 0,
+        "feature-login": 1
+      },
+      "head": "feature-login",
+      "refsRemotas": {
+        "origin/main": "C2",
+        "origin/feature-login": "C4"
+      }
+    },
+    "remoto": {
+      "commits": {
+        "C1": {
+          "id": "C1",
+          "ordem": 1,
+          "pais": [],
+          "msg": "chore: início do projeto",
+          "branch": "main",
+          "arquivos": [],
+          "autor": "você"
+        },
+        "C2": {
+          "id": "C2",
+          "ordem": 2,
+          "pais": [
+            "C1"
+          ],
+          "msg": "feat: adiciona a página inicial",
+          "branch": "main",
+          "arquivos": [],
+          "autor": "você"
+        },
+        "C3": {
+          "id": "C3",
+          "ordem": 3,
+          "pais": [
+            "C2"
+          ],
+          "msg": "feat: cria a tela de login",
+          "branch": "feature-login",
+          "arquivos": [],
+          "autor": "você"
+        },
+        "C4": {
+          "id": "C4",
+          "ordem": 4,
+          "pais": [
+            "C3"
+          ],
+          "msg": "feat: valida usuário e senha",
+          "branch": "feature-login",
+          "arquivos": [],
+          "autor": "você"
+        },
+        "C5": {
+          "id": "C5",
+          "ordem": 5,
+          "pais": [
+            "C2"
+          ],
+          "msg": "feat: cria a navbar",
+          "branch": "feature-navbar",
+          "arquivos": [],
+          "autor": "Ana"
+        },
+        "C6": {
+          "id": "C6",
+          "ordem": 6,
+          "pais": [
+            "C5"
+          ],
+          "msg": "feat: deixa a navbar responsiva",
+          "branch": "feature-navbar",
+          "arquivos": [],
+          "autor": "Ana"
+        },
+        "C7": {
+          "id": "C7",
+          "ordem": 7,
+          "pais": [
+            "C2",
+            "C6"
+          ],
+          "msg": "Merge pull request #2 (feature-navbar → main)",
+          "branch": "main",
+          "arquivos": [],
+          "autor": "Ana"
+        }
+      },
+      "branches": {
+        "main": "C7",
+        "feature-login": "C4",
+        "feature-navbar": "C6"
+      },
+      "lanes": {
+        "main": 0,
+        "feature-login": 1,
+        "feature-navbar": 2
+      },
+      "head": null,
+      "refsRemotas": {}
+    },
+    "prs": [
+      {
+        "numero": 2,
+        "origem": "feature-navbar",
+        "alvo": "main",
+        "titulo": "Nova barra de navegação",
+        "autor": "Ana",
+        "estado": "merged",
+        "commitMerge": "C7"
+      },
+      {
+        "numero": 1,
+        "origem": "feature-login",
+        "alvo": "main",
+        "titulo": "feat: adiciona a tela de login",
+        "autor": "você",
+        "estado": "aberto",
+        "commitMerge": null
+      }
+    ],
+    "arquivos": {
+      "modificados": [],
+      "stage": []
+    },
+    "exercicio": {
+      "titulo": "9 · Desafio final: o dia a dia de verdade",
+      "objetivo": "Seu PR está aberto, mas a main do GitHub andou com o PR da Ana. Termine o trabalho.",
+      "tarefas": [
+        "Rode git fetch e git status para entender a situação.",
+        "Faça o merge do SEU pull request no painel do GitHub.",
+        "Volte para a main e traga tudo com git pull (o seu merge e o da Ana).",
+        "Apague a branch feature-login e confira o grafo final.",
+        "Bônus: explique o caminho de cada commit até chegar na sua main."
+      ],
+      "dica": "use a chave \"👤 meus commits\" para separar o que é seu do que é da Ana."
+    }
+  }
+}

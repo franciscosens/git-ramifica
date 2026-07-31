@@ -1,0 +1,100 @@
+{
+  "v": 1,
+  "estado": {
+    "contador": 3,
+    "prContador": 0,
+    "local": {
+      "commits": {
+        "C1": {
+          "id": "C1",
+          "ordem": 1,
+          "pais": [],
+          "msg": "chore: início do projeto",
+          "branch": "main",
+          "arquivos": [],
+          "autor": "você"
+        },
+        "C2": {
+          "id": "C2",
+          "ordem": 2,
+          "pais": [
+            "C1"
+          ],
+          "msg": "feat: adiciona a página inicial",
+          "branch": "main",
+          "arquivos": [],
+          "autor": "você"
+        }
+      },
+      "branches": {
+        "main": "C2"
+      },
+      "lanes": {
+        "main": 0
+      },
+      "head": "main",
+      "refsRemotas": {
+        "origin/main": "C2"
+      }
+    },
+    "remoto": {
+      "commits": {
+        "C1": {
+          "id": "C1",
+          "ordem": 1,
+          "pais": [],
+          "msg": "chore: início do projeto",
+          "branch": "main",
+          "arquivos": [],
+          "autor": "você"
+        },
+        "C2": {
+          "id": "C2",
+          "ordem": 2,
+          "pais": [
+            "C1"
+          ],
+          "msg": "feat: adiciona a página inicial",
+          "branch": "main",
+          "arquivos": [],
+          "autor": "você"
+        },
+        "C3": {
+          "id": "C3",
+          "ordem": 3,
+          "pais": [
+            "C2"
+          ],
+          "msg": "fix: corrige links quebrados no rodapé",
+          "branch": "main",
+          "arquivos": [],
+          "autor": "Bruno"
+        }
+      },
+      "branches": {
+        "main": "C3"
+      },
+      "lanes": {
+        "main": 0
+      },
+      "head": null,
+      "refsRemotas": {}
+    },
+    "prs": [],
+    "arquivos": {
+      "modificados": [],
+      "stage": []
+    },
+    "exercicio": {
+      "titulo": "5 · Chegaram novidades do colega",
+      "objetivo": "O Bruno enviou um commit para o GitHub — traga-o para o seu computador.",
+      "tarefas": [
+        "Rode git status. Tudo parece em dia... será?",
+        "Rode git fetch e depois git status de novo. O que mudou?",
+        "Traga o commit do Bruno com git pull.",
+        "Confira com git log quem fez o quê."
+      ],
+      "dica": "fetch só baixa a informação; pull baixa E mescla na sua branch."
+    }
+  }
+}

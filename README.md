@@ -93,6 +93,17 @@ sem bloquear.
 4. Botão **Fazer merge** (o commit de merge surge no remoto).
 5. `git checkout main` + `git pull` (o merge chega ao computador do aluno).
 
+## Exercícios prontos
+
+A pasta [`exercicios/`](exercicios/) tem uma série progressiva de 13 exercícios
+em arquivo `.json`: o aluno clica em **⇧ Importar**, escolhe o arquivo e o
+enunciado aparece no terminal (o comando `exercicio` mostra de novo a qualquer
+momento). O [`exercicios/README.md`](exercicios/README.md) é o guia do
+professor, com gabarito e pontos de observação de cada um. A série: 1–3 ciclo
+local (commit, stage, branch), 4–6 GitHub (PR, fetch/pull, push rejeitado),
+7–9 merges e o fluxo completo, 10–13 avançados (vários PRs, o pull "por
+dentro", sincronizar a feature com a main e leitura de grafo).
+
 ## Estrutura do código
 
 | Arquivo | Papel |

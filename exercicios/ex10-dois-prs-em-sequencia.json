@@ -1,0 +1,140 @@
+{
+  "v": 1,
+  "estado": {
+    "contador": 5,
+    "prContador": 0,
+    "local": {
+      "commits": {
+        "C1": {
+          "id": "C1",
+          "ordem": 1,
+          "pais": [],
+          "msg": "chore: início do projeto",
+          "branch": "main",
+          "arquivos": [],
+          "autor": "você"
+        },
+        "C2": {
+          "id": "C2",
+          "ordem": 2,
+          "pais": [
+            "C1"
+          ],
+          "msg": "feat: adiciona a página inicial",
+          "branch": "main",
+          "arquivos": [],
+          "autor": "você"
+        },
+        "C3": {
+          "id": "C3",
+          "ordem": 3,
+          "pais": [
+            "C2"
+          ],
+          "msg": "feat: cria a página do carrinho",
+          "branch": "feature-carrinho",
+          "arquivos": [],
+          "autor": "você"
+        },
+        "C4": {
+          "id": "C4",
+          "ordem": 4,
+          "pais": [
+            "C3"
+          ],
+          "msg": "feat: soma o total do carrinho",
+          "branch": "feature-carrinho",
+          "arquivos": [],
+          "autor": "você"
+        },
+        "C5": {
+          "id": "C5",
+          "ordem": 5,
+          "pais": [
+            "C2"
+          ],
+          "msg": "fix: corrige o logo no cabeçalho",
+          "branch": "fix-header",
+          "arquivos": [],
+          "autor": "você"
+        }
+      },
+      "branches": {
+        "main": "C2",
+        "feature-carrinho": "C4",
+        "fix-header": "C5"
+      },
+      "lanes": {
+        "main": 0,
+        "feature-carrinho": 1,
+        "fix-header": 2
+      },
+      "head": "main",
+      "refsRemotas": {
+        "origin/main": "C2",
+        "origin/fix-header": "C5"
+      }
+    },
+    "remoto": {
+      "commits": {
+        "C1": {
+          "id": "C1",
+          "ordem": 1,
+          "pais": [],
+          "msg": "chore: início do projeto",
+          "branch": "main",
+          "arquivos": [],
+          "autor": "você"
+        },
+        "C2": {
+          "id": "C2",
+          "ordem": 2,
+          "pais": [
+            "C1"
+          ],
+          "msg": "feat: adiciona a página inicial",
+          "branch": "main",
+          "arquivos": [],
+          "autor": "você"
+        },
+        "C5": {
+          "id": "C5",
+          "ordem": 5,
+          "pais": [
+            "C2"
+          ],
+          "msg": "fix: corrige o logo no cabeçalho",
+          "branch": "fix-header",
+          "arquivos": [],
+          "autor": "você"
+        }
+      },
+      "branches": {
+        "main": "C2",
+        "fix-header": "C5"
+      },
+      "lanes": {
+        "main": 0,
+        "fix-header": 1
+      },
+      "head": null,
+      "refsRemotas": {}
+    },
+    "prs": [],
+    "arquivos": {
+      "modificados": [],
+      "stage": []
+    },
+    "exercicio": {
+      "titulo": "10 · Dois PRs em sequência",
+      "objetivo": "Duas frentes prontas: leve as duas para a main, uma de cada vez, via PR.",
+      "tarefas": [
+        "A fix-header já está no GitHub. Publique também a feature-carrinho (git push origin feature-carrinho).",
+        "Abra e mescle o PR da fix-header (base main ← compare fix-header).",
+        "Abra e mescle o PR da feature-carrinho — repare que a main de base já andou.",
+        "Traga tudo com git pull e faça a faxina das duas branches."
+      ],
+      "dica": "dá para fazer push de uma branch sem estar nela: git push origin <nome>."
+    }
+  }
+}

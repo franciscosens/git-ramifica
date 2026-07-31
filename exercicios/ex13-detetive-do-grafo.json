@@ -1,0 +1,231 @@
+{
+  "v": 1,
+  "estado": {
+    "contador": 8,
+    "prContador": 1,
+    "local": {
+      "commits": {
+        "C1": {
+          "id": "C1",
+          "ordem": 1,
+          "pais": [],
+          "msg": "chore: início do projeto",
+          "branch": "main",
+          "arquivos": [],
+          "autor": "você"
+        },
+        "C2": {
+          "id": "C2",
+          "ordem": 2,
+          "pais": [
+            "C1"
+          ],
+          "msg": "feat: adiciona a página inicial",
+          "branch": "main",
+          "arquivos": [],
+          "autor": "você"
+        },
+        "C4": {
+          "id": "C4",
+          "ordem": 4,
+          "pais": [
+            "C2"
+          ],
+          "msg": "feat: cria a página sobre",
+          "branch": "main",
+          "arquivos": [],
+          "autor": "você"
+        },
+        "C3": {
+          "id": "C3",
+          "ordem": 3,
+          "pais": [
+            "C2"
+          ],
+          "msg": "fix: corrige acentuação dos textos",
+          "branch": "main",
+          "arquivos": [],
+          "autor": "Léo"
+        },
+        "C5": {
+          "id": "C5",
+          "ordem": 5,
+          "pais": [
+            "C4",
+            "C3"
+          ],
+          "msg": "Merge da branch 'origin/main' em 'main'",
+          "branch": "main",
+          "arquivos": [],
+          "autor": "você"
+        },
+        "C6": {
+          "id": "C6",
+          "ordem": 6,
+          "pais": [
+            "C5"
+          ],
+          "msg": "feat: cria o tema escuro",
+          "branch": "feature-tema-escuro",
+          "arquivos": [],
+          "autor": "Carla"
+        },
+        "C7": {
+          "id": "C7",
+          "ordem": 7,
+          "pais": [
+            "C5",
+            "C6"
+          ],
+          "msg": "Merge pull request #1 (feature-tema-escuro → main)",
+          "branch": "main",
+          "arquivos": [],
+          "autor": "Carla"
+        },
+        "C8": {
+          "id": "C8",
+          "ordem": 8,
+          "pais": [
+            "C7"
+          ],
+          "msg": "chore: rascunho de layout novo",
+          "branch": "experimento",
+          "arquivos": [],
+          "autor": "você"
+        }
+      },
+      "branches": {
+        "main": "C7",
+        "experimento": "C8"
+      },
+      "lanes": {
+        "main": 0,
+        "feature-tema-escuro": 1,
+        "experimento": 2
+      },
+      "head": "main",
+      "refsRemotas": {
+        "origin/main": "C7",
+        "origin/feature-tema-escuro": "C6"
+      }
+    },
+    "remoto": {
+      "commits": {
+        "C1": {
+          "id": "C1",
+          "ordem": 1,
+          "pais": [],
+          "msg": "chore: início do projeto",
+          "branch": "main",
+          "arquivos": [],
+          "autor": "você"
+        },
+        "C2": {
+          "id": "C2",
+          "ordem": 2,
+          "pais": [
+            "C1"
+          ],
+          "msg": "feat: adiciona a página inicial",
+          "branch": "main",
+          "arquivos": [],
+          "autor": "você"
+        },
+        "C3": {
+          "id": "C3",
+          "ordem": 3,
+          "pais": [
+            "C2"
+          ],
+          "msg": "fix: corrige acentuação dos textos",
+          "branch": "main",
+          "arquivos": [],
+          "autor": "Léo"
+        },
+        "C4": {
+          "id": "C4",
+          "ordem": 4,
+          "pais": [
+            "C2"
+          ],
+          "msg": "feat: cria a página sobre",
+          "branch": "main",
+          "arquivos": [],
+          "autor": "você"
+        },
+        "C5": {
+          "id": "C5",
+          "ordem": 5,
+          "pais": [
+            "C4",
+            "C3"
+          ],
+          "msg": "Merge da branch 'origin/main' em 'main'",
+          "branch": "main",
+          "arquivos": [],
+          "autor": "você"
+        },
+        "C6": {
+          "id": "C6",
+          "ordem": 6,
+          "pais": [
+            "C5"
+          ],
+          "msg": "feat: cria o tema escuro",
+          "branch": "feature-tema-escuro",
+          "arquivos": [],
+          "autor": "Carla"
+        },
+        "C7": {
+          "id": "C7",
+          "ordem": 7,
+          "pais": [
+            "C5",
+            "C6"
+          ],
+          "msg": "Merge pull request #1 (feature-tema-escuro → main)",
+          "branch": "main",
+          "arquivos": [],
+          "autor": "Carla"
+        }
+      },
+      "branches": {
+        "main": "C7",
+        "feature-tema-escuro": "C6"
+      },
+      "lanes": {
+        "main": 0,
+        "feature-tema-escuro": 1
+      },
+      "head": null,
+      "refsRemotas": {}
+    },
+    "prs": [
+      {
+        "numero": 1,
+        "origem": "feature-tema-escuro",
+        "alvo": "main",
+        "titulo": "Tema escuro",
+        "autor": "Carla",
+        "estado": "merged",
+        "commitMerge": "C7"
+      }
+    ],
+    "arquivos": {
+      "modificados": [],
+      "stage": []
+    },
+    "exercicio": {
+      "titulo": "13 · Detetive do grafo",
+      "objetivo": "Nada de commitar: este exercício é de LER o grafo e contar a história do projeto.",
+      "tarefas": [
+        "Quantos commits de merge existem? Como você os reconhece no grafo?",
+        "Quais commits não são seus? Quem os fez? (passe o mouse ou use git log)",
+        "Qual branch ainda não entrou na main? Prove com git branch -d.",
+        "A etiqueta tracejada origin/main está em dia com a main? Como saber sem olhar o GitHub?",
+        "Conte a história: em que ordem essas coisas aconteceram?"
+      ],
+      "dica": "ligue a chave \"👤 meus commits\" e passe o mouse nos commits — o autor aparece."
+    }
+  }
+}

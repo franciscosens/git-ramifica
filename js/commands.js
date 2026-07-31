@@ -49,6 +49,15 @@ function executarComando(estado, linhaDigitada) {
     for (const l of TEXTO_AJUDA) linhas.push(l);
     return feito(false);
   }
+  if (cmd === 'exercicio') {
+    if (!estado.exercicio) {
+      linhas.push({ texto: 'nenhum exercício carregado — use ⇧ Importar para abrir um arquivo de exercício.', tipo: 'ok' });
+      return feito(false);
+    }
+    for (const l of formatarExercicio(estado.exercicio)) linhas.push(l);
+    return feito(false);
+  }
+
   if (cmd !== 'git') {
     erro(`comando não reconhecido: ${cmd}`);
     dica('este terminal só entende comandos git — digite help para ver a lista.');
@@ -368,6 +377,15 @@ const ARQUIVOS_EXEMPLO = ['index.html', 'style.css', 'app.js', 'README.md', 'men
 /* Conventional Commits: "tipo: descrição" ou "tipo(escopo): descrição" */
 const PADRAO_COMMIT = /^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\([^)]+\))?!?: .+/;
 
+/* Enunciado de exercício (viaja dentro do estado importado). */
+function formatarExercicio(ex) {
+  const linhas = [{ texto: '── Exercício: ' + ex.titulo + ' ──', tipo: 'info' }];
+  if (ex.objetivo) linhas.push({ texto: 'Objetivo: ' + ex.objetivo, tipo: 'ok' });
+  (ex.tarefas || []).forEach((t, i) => linhas.push({ texto: `  ${i + 1}. ${t}`, tipo: 'ok' }));
+  if (ex.dica) linhas.push({ texto: '  dica: ' + ex.dica, tipo: 'dica' });
+  return linhas;
+}
+
 /* ---------------- autocompletar ---------------- */
 
 const SUBCOMANDOS_GIT = ['add', 'branch', 'checkout', 'commit', 'fetch', 'log', 'merge', 'pull', 'push', 'status', 'switch'];
@@ -427,6 +445,7 @@ const TEXTO_AJUDA = [
   { texto: '  git fetch                  baixa novidades (sem mesclar)', tipo: 'ok' },
   { texto: '  git pull                   fetch + merge das novidades', tipo: 'ok' },
   { texto: '  clear                      limpa o terminal', tipo: 'ok' },
+  { texto: '  exercicio                  mostra o enunciado do exercício importado', tipo: 'ok' },
   { texto: '  Tab                        aceita a sugestão do autocompletar', tipo: 'ok' },
   { texto: '  Ctrl/Cmd + J               mostra ou esconde o terminal', tipo: 'ok' },
   { texto: 'Padrão de commits: "tipo: descrição" — feat, fix, docs, style, refactor, test, chore.', tipo: 'info' },

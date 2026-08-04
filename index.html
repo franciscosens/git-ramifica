@@ -18,13 +18,22 @@
         Cenário
         <select id="cenario" title="Carregar uma situação pré-montada"></select>
       </label>
-      <button id="desfazer" class="botao" title="Desfaz a última ação (comando ou clique)">↩ Desfazer</button>
-      <button id="refazer" class="botao" title="Refaz a ação que acabou de ser desfeita">↪ Refazer</button>
-      <button id="reiniciar" class="botao" title="Volta o cenário atual ao estado inicial">⟲ Reiniciar</button>
-      <span class="divisor" aria-hidden="true"></span>
-      <button id="novo" class="botao" title="Começa um projeto em folha, sem nenhum commit">✚ Novo</button>
-      <button id="exportar" class="botao" title="Baixa o grafo atual como arquivo JSON">⇩ Exportar</button>
-      <button id="importar" class="botao" title="Carrega um grafo exportado antes">⇧ Importar</button>
+      <span class="grupo-botoes" role="group" aria-label="Histórico de ações">
+        <button id="desfazer" class="botao" disabled aria-label="Desfazer"
+                title="Desfazer — desfaz a última ação (comando ou clique)"><span class="ico">↩</span></button>
+        <button id="refazer" class="botao" disabled aria-label="Refazer"
+                title="Refazer — refaz a ação que acabou de ser desfeita"><span class="ico">↪</span></button>
+        <button id="reiniciar" class="botao" aria-label="Reiniciar cenário"
+                title="Reiniciar — volta o cenário atual ao estado inicial"><span class="ico">⟲</span></button>
+      </span>
+      <span class="grupo-botoes" role="group" aria-label="Projeto e arquivos">
+        <button id="novo" class="botao" aria-label="Novo projeto"
+                title="Novo — começa um projeto em folha, sem nenhum commit"><span class="ico">✚</span></button>
+        <button id="exportar" class="botao" aria-label="Exportar grafo"
+                title="Exportar — baixa o grafo atual como arquivo JSON"><span class="ico">⇩</span></button>
+        <button id="importar" class="botao" aria-label="Importar grafo"
+                title="Importar — carrega um grafo exportado antes"><span class="ico">⇧</span></button>
+      </span>
       <input id="arquivo-importar" type="file" accept=".json,application/json" hidden>
     </div>
   </header>
@@ -66,10 +75,16 @@
       </div>
       <div class="colega-bar">
         <span class="colega-rotulo">👥 Simular colegas:</span>
-        <button id="colega-commit" class="botao botao-mini"
-                title="Um colega aleatório envia um commit direto na main do GitHub">alguém commitou na main</button>
+        <span class="colega-grupo"
+              title="Um colega aleatório envia um commit na branch escolhida do GitHub">
+          <button id="colega-commit" class="botao botao-mini">✎ commit em</button>
+          <select id="colega-branch-alvo" class="colega-select"
+                  aria-label="Branch do GitHub onde o colega vai commitar"></select>
+        </span>
+        <button id="colega-branch" class="botao botao-mini"
+                title="Um colega aleatório cria uma branch no GitHub a partir da main, com nome no padrão git flow (feature/, bugfix/, hotfix/, release/)">🌱 branch nova</button>
         <button id="colega-pr" class="botao botao-mini"
-                title="Um colega aleatório cria uma branch, abre um PR e já faz o merge no GitHub">alguém criou uma feature e mesclou um PR</button>
+                title="Um colega aleatório cria uma branch, abre um PR e já faz o merge no GitHub">⤳ feature + PR mesclado</button>
       </div>
       <div class="grafo-scroll" id="scroll-remoto">
         <svg id="grafo-remoto" role="img" aria-label="Grafo de commits do repositório remoto"></svg>

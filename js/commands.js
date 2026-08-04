@@ -26,7 +26,7 @@ function executarComando(estado, linhaDigitada) {
 
   const [cmd, ...args] = tokens;
 
-  if (cmd === 'clear') return { linhas: [], mudou: false, limpar: true };
+  if (cmd === 'clear' || cmd === 'cls') return { linhas: [], mudou: false, limpar: true };
 
   /* "editar" simula uma alteração num arquivo do projeto. */
   if (cmd === 'editar') {
@@ -120,14 +120,19 @@ function executarComando(estado, linhaDigitada) {
         }
         return feito(false);
       }
-      const iM = resto.indexOf('-m');
-      if (iM === -1 || resto.length <= iM + 1) {
+      const iM = resto.findIndex((t) => t === '-m' || t === '--message' || t.startsWith('--message='));
+      const msgInline = iM !== -1 && resto[iM].startsWith('--message=');
+      const partes = msgInline
+        ? [resto[iM].slice('--message='.length), ...resto.slice(iM + 1)]
+        : resto.slice(iM + 1);
+      let msg = partes.join(' ');
+      if (msgInline) msg = msg.replace(/^["']/, '').replace(/["']$/, '');
+      if (iM === -1 || !msg.trim()) {
         erro('informe a mensagem do commit.');
         dica('git commit -m "tipo: o que você fez" — ex.: git commit -m "feat: cria a tela de login"');
+        dica('--message é o nome longo de -m: git commit --message "mensagem"');
         return feito(false);
       }
-      const partes = resto.slice(iM + 1);
-      const msg = partes.join(' ');
       const arquivosDoCommit = area.stage.slice();
       area.stage = [];
       const id = commitar(estado, msg, arquivosDoCommit);
@@ -187,29 +192,58 @@ function executarComando(estado, linhaDigitada) {
       if (resto[0] === flagCriar) { criar = true; nome = resto[1]; }
       else nome = resto[0];
 
+      const trocarPara = (destino) => {
+        local.branchAnterior = branchAtual;
+        local.head = destino;
+      };
+
       if (!nome) {
         erro(`informe a branch: git ${sub} <nome>`);
         return feito(false);
+      }
+      if (nome === '-') {
+        const anterior = local.branchAnterior;
+        if (!anterior) { erro('ainda não há branch anterior — o "-" volta para a branch onde você estava antes.'); return feito(false); }
+        if (!(anterior in local.branches)) { erro(`a branch anterior era '${anterior}', mas ela não existe mais.`); return feito(false); }
+        if (anterior === branchAtual) { ok(`Você já está na branch '${anterior}'.`); return feito(false); }
+        trocarPara(anterior);
+        ok(`Trocado para a branch '${anterior}'.`);
+        return feito();
       }
       if (criar) {
         if (nome in local.branches) { erro(`a branch '${nome}' já existe.`); return feito(false); }
         if (!pontaAtual) { erro('faça um commit antes de criar branches.'); return feito(false); }
         criarBranch(estado, nome);
-        local.head = nome;
+        trocarPara(nome);
         ok(`Trocado para a nova branch '${nome}'.`);
         return feito();
       }
       if (!(nome in local.branches)) {
         if (nome.startsWith('origin/')) {
-          erro(`'${nome}' é uma referência do remoto — neste simulador troque apenas entre branches locais.`);
-        } else {
-          erro(`a branch '${nome}' não existe.`);
-          dica(`para criar e já trocar: git ${sub} ${flagCriar} ${nome}`);
+          erro(`'${nome}' é uma referência do remoto — não dá para trabalhar direto nela.`);
+          const semPrefixo = nome.slice('origin/'.length);
+          if (semPrefixo in local.branches) {
+            dica(`use git ${sub} ${semPrefixo} para ir para a branch local correspondente.`);
+          } else if (local.refsRemotas[nome]) {
+            dica(`use git ${sub} ${semPrefixo} — o git cria a branch local a partir de '${nome}'.`);
+          }
+          return feito(false);
         }
+        const ref = 'origin/' + nome;
+        if (local.refsRemotas[ref]) {
+          local.branches[nome] = local.refsRemotas[ref];
+          laneDe(local, nome);
+          trocarPara(nome);
+          ok(`Branch '${nome}' criada a partir de '${ref}'.`);
+          ok(`Trocado para a nova branch '${nome}'.`);
+          return feito();
+        }
+        erro(`a branch '${nome}' não existe.`);
+        dica(`para criar e já trocar: git ${sub} ${flagCriar} ${nome}`);
         return feito(false);
       }
       if (nome === branchAtual) { ok(`Você já está na branch '${nome}'.`); return feito(false); }
-      local.head = nome;
+      trocarPara(nome);
       ok(`Trocado para a branch '${nome}'.`);
       return feito();
     }
@@ -399,7 +433,7 @@ function sugerirAutocomplete(estado, texto) {
 
   let candidatos = [];
   if (tokens.length === 1) {
-    candidatos = ['git', 'editar', 'help', 'clear'];
+    candidatos = ['git', 'editar', 'help', 'clear', 'cls'];
   } else if (tokens[0] === 'git' && tokens.length === 2) {
     candidatos = SUBCOMANDOS_GIT;
   } else if (tokens[0] === 'git') {
@@ -407,7 +441,10 @@ function sugerirAutocomplete(estado, texto) {
     const anterior = tokens[tokens.length - 2];
     if (anterior === '-b' || anterior === '-c') return null; // nome novo: não há o que sugerir
     if (sub === 'checkout' || sub === 'switch') {
-      candidatos = Object.keys(estado.local.branches);
+      const remotas = Object.keys(estado.local.refsRemotas)
+        .map((r) => r.replace(/^origin\//, ''))
+        .filter((n) => !(n in estado.local.branches));
+      candidatos = Object.keys(estado.local.branches).concat(remotas);
     } else if (sub === 'merge') {
       candidatos = Object.keys(estado.local.branches).concat(Object.keys(estado.local.refsRemotas));
     } else if (sub === 'branch' && (anterior === '-d' || anterior === '-D')) {
@@ -431,20 +468,21 @@ const TEXTO_AJUDA = [
   { texto: 'Comandos disponíveis neste simulador:', tipo: 'info' },
   { texto: '  editar [arquivo]           simula uma alteração num arquivo', tipo: 'ok' },
   { texto: '  git add <arquivo | .>      leva as alterações para o stage', tipo: 'ok' },
-  { texto: '  git commit -m "mensagem"   commita o que está no stage', tipo: 'ok' },
+  { texto: '  git commit -m "mensagem"   commita o que está no stage (-m ou --message)', tipo: 'ok' },
   { texto: '  git branch                 lista as branches', tipo: 'ok' },
   { texto: '  git branch <nome>          cria uma branch (sem trocar)', tipo: 'ok' },
   { texto: '  git branch -d <nome>       apaga uma branch já mesclada', tipo: 'ok' },
-  { texto: '  git checkout <nome>        troca de branch', tipo: 'ok' },
+  { texto: '  git checkout <nome>        troca de branch (cria de origin/<nome> se preciso)', tipo: 'ok' },
   { texto: '  git checkout -b <nome>     cria a branch e já troca', tipo: 'ok' },
   { texto: '  git switch [-c] <nome>     o mesmo que checkout [-b]', tipo: 'ok' },
+  { texto: '  git switch -               volta para a branch anterior', tipo: 'ok' },
   { texto: '  git merge <nome>           mescla <nome> na branch atual', tipo: 'ok' },
   { texto: '  git log                    histórico da branch atual', tipo: 'ok' },
   { texto: '  git status                 situação em relação ao origin', tipo: 'ok' },
   { texto: '  git push                   envia a branch atual para o GitHub', tipo: 'ok' },
   { texto: '  git fetch                  baixa novidades (sem mesclar)', tipo: 'ok' },
   { texto: '  git pull                   fetch + merge das novidades', tipo: 'ok' },
-  { texto: '  clear                      limpa o terminal', tipo: 'ok' },
+  { texto: '  clear (ou cls)             limpa o terminal', tipo: 'ok' },
   { texto: '  exercicio                  mostra o enunciado do exercício importado', tipo: 'ok' },
   { texto: '  Tab                        aceita a sugestão do autocompletar', tipo: 'ok' },
   { texto: '  Ctrl/Cmd + J               mostra ou esconde o terminal', tipo: 'ok' },

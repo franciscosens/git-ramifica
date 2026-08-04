@@ -19,7 +19,11 @@ A tela tem três painéis:
 2. **GitHub · origin** — o grafo do repositório remoto e o painel de
    **Pull requests**, com botões como no site (criar, fazer merge, fechar).
    A barra **"Simular colegas"** faz outra pessoa agir direto no remoto:
-   um commit na main, ou uma feature inteira com PR aberto e mesclado. A cada
+   **"✎ commit em"** envia um commit na branch do origin que você escolher
+   no seletor ao lado; **"🌱 branch nova"** cria uma branch com nome no
+   padrão **git flow** (`feature/…`, `bugfix/…`, `hotfix/…`, `release/…`)
+   e já a deixa selecionada para o próximo commit; **"⤳ feature + PR
+   mesclado"** faz uma feature inteira com PR aberto e mesclado. A cada
    clique um colega diferente é sorteado (Ana, Bruno, Carla, Diego…), e o nome
    aparece no PR, no tooltip do commit e no terminal. Os commits só chegam ao
    seu computador com `git fetch`/`git pull`, exatamente como na vida real.
@@ -31,11 +35,13 @@ A tela tem três painéis:
 ### Comandos suportados
 
 `editar [arquivo]` (simula uma alteração), `git add <arquivo|.>`,
-`git commit -m` (commita o que está no stage), `git branch`
-(criar/listar/`-d`/`-D`), `git checkout` / `git switch` (com `-b`/`-c`),
-`git merge`, `git log`, `git status`, `git push`, `git fetch`, `git pull`,
-`clear` e `help`. Todas as mensagens são em português, com dicas de qual
-comando usar em seguida.
+`git commit -m`/`--message` (commita o que está no stage), `git branch`
+(criar/listar/`-d`/`-D`), `git checkout` / `git switch` (com `-b`/`-c`,
+`-` para voltar à branch anterior, e checkout de branch que só existe
+no origin após um `git fetch`), `git merge`, `git log`, `git status`,
+`git push`, `git fetch`, `git pull`, `clear` (ou `cls`) e `help`.
+Todas as mensagens são em português, com dicas de qual comando usar
+em seguida.
 
 O ciclo básico para os alunos: `editar index.html` → `git add .` →
 `git commit -m "feat: descrição do que fez"`.

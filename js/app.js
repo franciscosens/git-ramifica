@@ -97,8 +97,11 @@ function render(animar = true) {
   if (novosRemoto.size) rolarParaFim('scroll-remoto');
 
   el('prompt').innerHTML = linhaHtmlPrompt();
+  el('desfazer').disabled = !pilhaDesfazer.length;
+  el('refazer').disabled = !pilhaRefazer.length;
   renderArquivos();
   renderPRs();
+  renderColegaBranches();
   salvarAutomatico();
 }
 
@@ -321,6 +324,17 @@ function renderPRs() {
         acoes.append(btnMerge, btnFechar);
         card.appendChild(acoes);
       }
+
+      if (pr.estado === 'fechado') {
+        const acoes = document.createElement('div');
+        acoes.className = 'pr-acoes';
+        const btnReabrir = document.createElement('button');
+        btnReabrir.className = 'botao';
+        btnReabrir.textContent = 'Reabrir';
+        btnReabrir.addEventListener('click', () => acaoReabrirPR(pr.numero));
+        acoes.appendChild(btnReabrir);
+        card.appendChild(acoes);
+      }
     }
     lista.appendChild(card);
   }
@@ -400,6 +414,29 @@ function acaoFecharPR(numero) {
   pilhaRefazer.length = 0;
   pr.estado = 'fechado';
   imprimir(`GitHub: pull request #${pr.numero} fechado sem merge.`, 'info');
+  render(false);
+  rolarTerminal();
+}
+
+function acaoReabrirPR(numero) {
+  const pr = estado.prs.find((p) => p.numero === numero);
+  if (!pr || pr.estado !== 'fechado') return;
+  if (!(pr.origem in estado.remoto.branches)) {
+    imprimir(`GitHub: não dá para reabrir o PR #${pr.numero} — a branch '${pr.origem}' não existe mais no origin.`, 'info');
+    rolarTerminal();
+    return;
+  }
+  const duplicado = estado.prs.find((p) => p.estado === 'aberto' && p.origem === pr.origem && p.alvo === pr.alvo);
+  if (duplicado) {
+    imprimir(`GitHub: já existe o PR #${duplicado.numero} aberto de '${pr.origem}' para '${pr.alvo}'.`, 'info');
+    rolarTerminal();
+    return;
+  }
+  salvarSnapshot();
+  pilhaRefazer.length = 0;
+  pr.estado = 'aberto';
+  prExpandidoOverride[pr.numero] = true;
+  imprimir(`GitHub: pull request #${pr.numero} reaberto (${pr.origem} → ${pr.alvo}).`, 'info');
   render(false);
   rolarTerminal();
 }
@@ -500,6 +537,18 @@ const COMMITS_DA_COLEGA = [
   'test: ajusta os testes',
 ];
 
+/* Nomes no padrão git flow: tipo/descrição (feature, bugfix, hotfix, release). */
+const BRANCHES_GITFLOW = [
+  'feature/carrinho-de-compras',
+  'feature/pagina-de-perfil',
+  'bugfix/rodape-desalinhado',
+  'feature/avaliacoes',
+  'hotfix/link-quebrado',
+  'release/1.1.0',
+  'feature/modo-noturno',
+  'bugfix/menu-mobile',
+];
+
 const FEATURES_DA_COLEGA = [
   { branch: 'feature-navbar', titulo: 'Nova barra de navegação', msgs: ['feat: cria a navbar', 'feat: deixa a navbar responsiva'] },
   { branch: 'feature-busca', titulo: 'Campo de busca no site', msgs: ['feat: adiciona o campo de busca'] },
@@ -513,16 +562,55 @@ function colegaPodeAgir() {
   return false;
 }
 
+/* Select "commit em <branch>": sempre espelha as branches do origin. */
+const selColegaBranch = el('colega-branch-alvo');
+
+function renderColegaBranches() {
+  const branches = Object.keys(estado.remoto.branches).sort();
+  const nomes = branches.length ? branches : ['main'];
+  const atual = selColegaBranch.value;
+  selColegaBranch.innerHTML = '';
+  for (const b of nomes) {
+    const opt = document.createElement('option');
+    opt.value = opt.textContent = b;
+    selColegaBranch.appendChild(opt);
+  }
+  selColegaBranch.value = nomes.includes(atual) ? atual
+    : (nomes.includes('main') ? 'main' : nomes[0]);
+}
+
 el('colega-commit').addEventListener('click', () => {
   if (!colegaPodeAgir()) return;
+  const branch = selColegaBranch.value;
+  if (!(branch in estado.remoto.branches)) { renderColegaBranches(); return; }
   salvarSnapshot();
   pilhaRefazer.length = 0;
   const nome = sortearColega();
   const msg = COMMITS_DA_COLEGA[estado.contador % COMMITS_DA_COLEGA.length];
-  const id = colegaCommita(estado, 'main', msg, nome);
-  imprimir(`GitHub: ${nome} enviou o commit ${id} na main — "${msg}".`, 'info');
-  imprimir('  dica: seu computador ainda não sabe disso — use git fetch para ver, ou git pull para trazer.', 'dica');
+  const id = colegaCommita(estado, branch, msg, nome);
+  const onde = branch === 'main' ? 'na main' : `na branch ${branch}`;
+  imprimir(`GitHub: ${nome} enviou o commit ${id} ${onde} — "${msg}".`, 'info');
+  if (branch === 'main') {
+    imprimir('  dica: seu computador ainda não sabe disso — use git fetch para ver, ou git pull para trazer.', 'dica');
+  } else {
+    imprimir(`  dica: git fetch baixa a novidade; na branch ${branch}, git pull traz o commit para a sua cópia.`, 'dica');
+  }
   render();
+  rolarTerminal();
+});
+
+el('colega-branch').addEventListener('click', () => {
+  if (!colegaPodeAgir()) return;
+  salvarSnapshot();
+  pilhaRefazer.length = 0;
+  const nome = sortearColega();
+  const branch = BRANCHES_GITFLOW.find((b) => !(b in estado.remoto.branches))
+    || 'feature/ideia-de-' + nome.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '') + '-' + (estado.contador + 1);
+  colegaCriaBranch(estado, branch);
+  imprimir(`GitHub: ${nome} criou a branch ${branch} a partir da main.`, 'info');
+  imprimir(`  dica: use "✎ commit em ${branch}" para o colega trabalhar nela, e git fetch + git checkout ${branch} para você.`, 'dica');
+  render();
+  selColegaBranch.value = branch; // já deixa pronta para o próximo commit do colega
   rolarTerminal();
 });
 

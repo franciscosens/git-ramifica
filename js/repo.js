@@ -29,6 +29,7 @@ function novoRepo() {
     branches: {},     // nome -> id do commit da ponta
     lanes: {},        // nome da branch -> índice da coluna no grafo
     head: null,       // branch atual (usado só no repositório local)
+    branchAnterior: null, // para onde o "git switch -" volta (usado só no local)
     refsRemotas: {},  // 'origin/main' -> id (usado só no repositório local)
   };
 }
@@ -168,6 +169,13 @@ function colegaCommita(estado, branch, msg, autor = 'Ana') {
   r.commits[id].autor = autor;
   r.branches[branch] = id;
   return id;
+}
+
+/* A colega cria uma branch no GitHub a partir de outra (sem commits novos). */
+function colegaCriaBranch(estado, nome, base = 'main') {
+  const r = estado.remoto;
+  r.branches[nome] = r.branches[base];
+  laneDe(r, nome);
 }
 
 /* A colega cria uma branch a partir da main remota, commita,

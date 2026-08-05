@@ -39,12 +39,26 @@ A tela tem três painéis:
 (criar/listar/`-d`/`-D`), `git checkout` / `git switch` (com `-b`/`-c`,
 `-` para voltar à branch anterior, e checkout de branch que só existe
 no origin após um `git fetch`), `git merge`, `git log`, `git status`,
-`git push`, `git fetch`, `git pull`, `clear` (ou `cls`) e `help`.
-Todas as mensagens são em português, com dicas de qual comando usar
-em seguida.
+`git push`, `git fetch`, `git pull`, `git cherry-pick <id>`,
+`git revert <id>`, `git reset` (sem argumentos ou com arquivo tira do
+stage; `--soft`/`--mixed`/`--hard` com id de commit ou `HEAD~n` move a
+branch), `git commit --amend`, `git stash` (push/pop/apply/list),
+`git diff [--staged]`, `git restore [--staged]`, `git show [id]`,
+`git remote -v`, `git worktree` (add/list/remove, com a regra real de
+que cada branch só abre em uma worktree), `clear` (ou `cls`) e `help`. Todas as mensagens são em
+português, com dicas de qual comando usar em seguida.
+
+A lista completa fica no `help` do terminal (agrupado e em ordem
+alfabética) e no botão **?** do canto superior, que abre a mesma
+referência numa modal (fecha com Esc ou clicando fora).
 
 O ciclo básico para os alunos: `editar index.html` → `git add .` →
 `git commit -m "feat: descrição do que fez"`.
+
+`git merge` de uma branch local **sempre cria um commit de merge** (como
+`git merge --no-ff`), para o histórico mostrar cada integração. Já
+`git merge origin/...` e `git pull` seguem o git real e fazem
+fast-forward quando a branch só está atrás.
 
 As mensagens seguem o **padrão de commits** (Conventional Commits:
 `tipo: descrição`, com tipos `feat`, `fix`, `docs`, `style`, `refactor`,

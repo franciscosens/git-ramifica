@@ -193,22 +193,22 @@ git push
 
 ---
 
-## 7 · Fast-forward × commit de merge
+## 7 · O commit de merge
 
 **Arquivo:** `ex07-fast-forward-vs-merge.json`
 
-**Objetivo:** Descobrir por que alguns merges criam commit e outros não.
+**Objetivo:** Entender o commit de merge e seus dois pais — e onde o fast-forward ainda aparece.
 
 **Tarefas:**
 
-1. Na main, rode git merge ajuste-rapido. O que o terminal disse?
-2. Agora rode git merge feature-galeria. O que aconteceu de diferente?
-3. Explique com suas palavras: quando o git precisa criar um commit de merge?
+1. Na main, rode git merge ajuste-rapido. Mesmo com a main parada, nasceu um commit de merge — aqui todo merge de branch é assim (--no-ff).
+2. Rode git merge feature-galeria e compare no grafo: mais um commit com dois pais.
+3. Explique com suas palavras: o que os dois pais de um commit de merge contam sobre a história?
 4. Faça a faxina (git branch -d) e publique a main com git push.
 
-*Dica dada ao aluno:* compare no grafo: um merge moveu um ponteiro, o outro criou uma bolinha nova com dois pais.
+*Dica dada ao aluno:* passe o mouse num commit de merge para ver os dois pais. O fast-forward ainda existe: é o que o git pull faz quando sua branch só está atrás.
 
-**O que observar:** Fast-forward quando a main não andou; commit de merge quando as histórias divergiram.
+**O que observar:** no simulador, merge de branch local sempre registra um commit com dois pais (como `git merge --no-ff`); o fast-forward aparece no `git pull` e no `git merge origin/...`, quando a branch só está atrás.
 
 **Gabarito:**
 

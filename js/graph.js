@@ -125,7 +125,9 @@ function desenharGrafo(repo, svg, opcoes = {}) {
       let ex = inicioEtiquetas;
       for (const e of lista) {
         if (e.comHead) {
-          textos += `<text x="${ex}" y="${y}" class="marcador-head">HEAD →</text>`;
+          textos += `<g class="marcador-head-g"><text x="${ex}" y="${y}" class="marcador-head">HEAD →</text>` +
+            `<title>HEAD é o "você está aqui" do git: aponta para a branch em que você está trabalhando.\n` +
+            `Trocar de branch (checkout/switch) move o HEAD; o próximo commit nasce onde ele estiver.</title></g>`;
           ex += 52;
         }
         const w = larguraEtiqueta(e.texto);

@@ -34,6 +34,8 @@
         <button id="importar" class="botao" aria-label="Importar grafo"
                 title="Importar — carrega um grafo exportado antes"><span class="ico">⇧</span></button>
       </span>
+      <button id="ajuda" class="botao botao-ajuda" aria-label="Ajuda"
+              title="Ajuda — comandos e atalhos do simulador">?</button>
       <input id="arquivo-importar" type="file" accept=".json,application/json" hidden>
     </div>
   </header>
@@ -148,6 +150,38 @@
   </main>
 
   <div id="dica-commit" class="dica-commit" hidden></div>
+
+  <!-- modal de ajuda (conteúdo montado a partir de AJUDA_GRUPOS e DEFINICOES_GIT) -->
+  <div id="modal-ajuda" class="modal-fundo" hidden>
+    <div class="modal modal-ajuda" role="dialog" aria-modal="true" aria-labelledby="ajuda-titulo">
+      <div class="modal-cabecalho">
+        <h2 id="ajuda-titulo">Ajuda <span class="dim">$ help</span></h2>
+        <button id="ajuda-fechar" class="botao botao-mini" aria-label="Fechar a ajuda">✕</button>
+      </div>
+      <!-- chips montados a partir de NIVEIS_AJUDA: limitam a ajuda ao que já foi ensinado -->
+      <div class="ajuda-niveis" role="toolbar" aria-label="Filtrar a ajuda pela etapa do curso">
+        <span class="niveis-rotulo">etapa do curso:</span>
+        <div id="ajuda-niveis" class="niveis-chips"></div>
+      </div>
+      <div class="modal-corpo modal-corpo-duplo">
+        <div class="ajuda-col ajuda-col-comandos">
+          <input id="ajuda-filtro" type="text" autocomplete="off" spellcheck="false"
+                 placeholder="filtrar… (ex.: branch, merge, desfazer)"
+                 aria-label="Filtrar comandos e conceitos">
+          <div id="ajuda-conteudo"></div>
+          <p id="ajuda-vazio-cmd" class="ajuda-vazio" hidden>nenhum comando bate com o filtro.</p>
+        </div>
+        <div class="ajuda-col ajuda-col-defs">
+          <div class="defs-cabecalho">
+            <span class="defs-rotulo">Conceitos &amp; dicas</span>
+            <button id="defs-toggle" class="defs-toggle" type="button">expandir tudo</button>
+          </div>
+          <div id="ajuda-defs"></div>
+          <p id="ajuda-vazio-def" class="ajuda-vazio" hidden>nenhum conceito bate com o filtro.</p>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <script src="js/repo.js"></script>
   <script src="js/commands.js"></script>

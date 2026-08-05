@@ -192,6 +192,13 @@ chkAutocomplete.addEventListener('change', () => {
 
 function atualizarFantasma() {
   sugestaoAtual = autocompleteAtivo && estado ? sugerirAutocomplete(estado, entrada.value) : null;
+  /* se o texto passou da largura do campo, o input rola e o fantasma não —
+   * melhor esconder a sugestão do que mostrá-la desalinhada */
+  if (entrada.scrollWidth > entrada.clientWidth) {
+    el('fantasma-digitado').textContent = '';
+    el('fantasma-resto').textContent = '';
+    return;
+  }
   el('fantasma-digitado').textContent = entrada.value;
   el('fantasma-resto').textContent = sugestaoAtual ? sugestaoAtual.slice(entrada.value.length) : '';
 }
@@ -632,6 +639,229 @@ el('colega-pr').addEventListener('click', () => {
   rolarTerminal();
 });
 
+/* ---------------- modal de ajuda ---------------- */
+
+const modalAjuda = el('modal-ajuda');
+
+/* Monta a célula do comando com "sintaxe" destacada: o git recua,
+ * o subcomando fala, placeholders (<id>, [arquivo]…) sussurram. */
+function celulaDeComando(grupo, cmd) {
+  const td = document.createElement('td');
+  if (grupo.titulo === 'Atalhos') {
+    cmd.split(' + ').forEach((parte, i) => {
+      if (i) td.appendChild(document.createTextNode(' + '));
+      const k = document.createElement('kbd');
+      k.className = 'tecla';
+      k.textContent = parte;
+      td.appendChild(k);
+    });
+    return td;
+  }
+  cmd.split(' ').forEach((token, i) => {
+    if (i) td.appendChild(document.createTextNode(' '));
+    const s = document.createElement('span');
+    if (i === 0 && token === 'git') s.className = 'aj-git';
+    else if (/[<>\[\]|"()]/.test(token)) s.className = 'aj-arg';
+    else s.className = 'aj-cmd';
+    s.textContent = token;
+    td.appendChild(s);
+  });
+  return td;
+}
+
+(function montarAjuda() {
+  const corpo = el('ajuda-conteudo');
+  AJUDA_GRUPOS.forEach((grupo, i) => {
+    const sec = document.createElement('section');
+    sec.className = 'ajuda-grupo';
+    sec.style.setProperty('--cor-grupo', corDaLane(i)); // cores das lanes do grafo
+    const h = document.createElement('h3');
+    h.textContent = grupo.titulo;
+    sec.appendChild(h);
+    const tabela = document.createElement('table');
+    tabela.className = 'ajuda-tabela';
+    for (const [cmd, desc, nivel] of grupo.itens) {
+      const tr = document.createElement('tr');
+      tr.dataset.nivel = nivel;
+      const tdDesc = document.createElement('td');
+      tdDesc.textContent = desc;
+      tr.append(celulaDeComando(grupo, cmd), tdDesc);
+      tabela.appendChild(tr);
+    }
+    sec.appendChild(tabela);
+    corpo.appendChild(sec);
+  });
+})();
+
+(function montarDefinicoes() {
+  const cont = el('ajuda-defs');
+  DEFINICOES_GIT.forEach((grupo, gi) => {
+  const sec = document.createElement('section');
+  sec.className = 'ajuda-grupo';
+  /* as cores continuam a sequência de lanes da coluna de comandos */
+  sec.style.setProperty('--cor-grupo', corDaLane(AJUDA_GRUPOS.length + gi));
+  const h = document.createElement('h3');
+  h.textContent = grupo.titulo;
+  sec.appendChild(h);
+  for (const [termo, definicao, exemplos, nivel] of grupo.itens) {
+    const item = document.createElement('details'); // FAQ: fechado por padrão,
+    item.className = 'def-item';                    // e vários podem ficar abertos
+    item.dataset.nivel = nivel;
+    const t = document.createElement('summary');
+    t.className = 'def-termo';
+    t.textContent = termo;
+    const d = document.createElement('p');
+    d.className = 'def-texto';
+    d.textContent = definicao;
+    item.append(t, d);
+    if (exemplos) {
+      const bloco = document.createElement('div');
+      bloco.className = 'def-exemplos';
+      for (const ex of exemplos) {
+        const linha = document.createElement('div');
+        linha.className = 'def-exemplo';
+        /* destaca o prefixo do exemplo: "tipo:" (commit) ou "tipo/" (branch) */
+        const corte = ex.indexOf(':') > 0 ? ex.indexOf(':') : ex.indexOf('/');
+        if (corte > 0) {
+          const tipo = document.createElement('b');
+          tipo.textContent = ex.slice(0, corte + 1);
+          linha.appendChild(tipo);
+          linha.appendChild(document.createTextNode(ex.slice(corte + 1)));
+        } else {
+          linha.textContent = ex;
+        }
+        bloco.appendChild(linha);
+      }
+      item.appendChild(bloco);
+    }
+    sec.appendChild(item);
+  }
+  cont.appendChild(sec);
+  });
+})();
+
+/* expandir/recolher todos os conceitos de uma vez */
+const btnDefsToggle = el('defs-toggle');
+
+function itensDefs() {
+  return [...document.querySelectorAll('#ajuda-defs .def-item')];
+}
+
+function atualizarBotaoDefs() {
+  const itens = itensDefs().filter((d) => !d.hidden);
+  const todosAbertos = itens.length && itens.every((d) => d.open);
+  btnDefsToggle.textContent = todosAbertos ? 'recolher tudo' : 'expandir tudo';
+}
+
+btnDefsToggle.addEventListener('click', () => {
+  const itens = itensDefs().filter((d) => !d.hidden);
+  const abrir = itens.some((d) => !d.open);
+  for (const d of itens) d.open = abrir;
+  atualizarBotaoDefs();
+});
+
+/* o evento toggle não borbulha — captura no container para
+ * manter o rótulo certo quando um item é aberto individualmente */
+el('ajuda-defs').addEventListener('toggle', atualizarBotaoDefs, true);
+
+/* filtro da ajuda: cruza o texto digitado (sem acentos) com a etapa
+ * escolhida nos chips — os dois valem ao mesmo tempo */
+function semAcentos(s) {
+  return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+}
+
+function filtrarAjuda() {
+  const busca = semAcentos(el('ajuda-filtro').value.trim());
+  const naEtapa = (item) => !nivelAjuda || +item.dataset.nivel <= nivelAjuda;
+
+  let temComando = false;
+  document.querySelectorAll('#ajuda-conteudo .ajuda-grupo').forEach((sec) => {
+    let visiveis = 0;
+    sec.querySelectorAll('tr').forEach((tr) => {
+      const mostra = naEtapa(tr) && (!busca || semAcentos(tr.textContent).includes(busca));
+      tr.hidden = !mostra;
+      if (mostra) visiveis++;
+    });
+    sec.hidden = !visiveis;
+    if (visiveis) temComando = true;
+  });
+  el('ajuda-vazio-cmd').hidden = temComando;
+
+  let temDef = false;
+  document.querySelectorAll('#ajuda-defs .ajuda-grupo').forEach((sec) => {
+    let visiveis = 0;
+    sec.querySelectorAll('.def-item').forEach((item) => {
+      const mostra = naEtapa(item) && (!busca || semAcentos(item.textContent).includes(busca));
+      item.hidden = !mostra;
+      item.open = !!busca && mostra; // filtrando: já abre a resposta; limpou: recolhe
+      if (mostra) visiveis++;
+    });
+    sec.hidden = !visiveis;
+    if (visiveis) temDef = true;
+  });
+  el('ajuda-vazio-def').hidden = temDef;
+  atualizarBotaoDefs();
+}
+
+el('ajuda-filtro').addEventListener('input', filtrarAjuda);
+
+/* chips de etapa: o professor ensina aos poucos, então a ajuda pode
+ * mostrar só o que já foi visto; a escolha fica salva entre sessões */
+const CHAVE_NIVEL = 'ramifica-nivel-ajuda';
+try { nivelAjuda = +localStorage.getItem(CHAVE_NIVEL) || 0; } catch (e) {}
+
+(function montarNiveis() {
+  const barra = el('ajuda-niveis');
+  const botoes = [];
+
+  function escolher(n) {
+    nivelAjuda = n;
+    try { localStorage.setItem(CHAVE_NIVEL, String(n)); } catch (e) {}
+    for (const b of botoes) {
+      const ativo = +b.dataset.nivel === n;
+      b.classList.toggle('ativo', ativo);
+      b.setAttribute('aria-pressed', ativo);
+    }
+    filtrarAjuda();
+  }
+
+  function chip(nivel, rotulo, titulo) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'nivel-chip';
+    b.dataset.nivel = nivel;
+    b.textContent = rotulo;
+    b.title = titulo;
+    b.addEventListener('click', () => escolher(nivel));
+    botoes.push(b);
+    barra.appendChild(b);
+  }
+
+  chip(0, 'tudo', 'mostrar todos os comandos e conceitos');
+  for (const e of NIVEIS_AJUDA) chip(e.n, `${e.n} · ${e.rotulo}`, e.descricao + ' (mostra também as etapas anteriores)');
+  escolher(nivelAjuda); // aplica a escolha salva (ou "tudo")
+})();
+
+function abrirAjuda() {
+  modalAjuda.hidden = false;
+  el('ajuda-filtro').focus();
+  el('ajuda-filtro').select();
+}
+
+function fecharAjuda() {
+  modalAjuda.hidden = true;
+  entrada.focus();
+}
+
+el('ajuda').addEventListener('click', abrirAjuda);
+el('ajuda-fechar').addEventListener('click', fecharAjuda);
+modalAjuda.addEventListener('click', (ev) => {
+  if (ev.target === modalAjuda) fecharAjuda(); // clique no fundo escuro fecha
+});
+document.addEventListener('keydown', (ev) => {
+  if (ev.key === 'Escape' && !modalAjuda.hidden) fecharAjuda();
+});
+
 /* ---------------- cenários ---------------- */
 
 function carregarCenario(chave, anunciar = true) {
@@ -649,6 +879,7 @@ function carregarCenario(chave, anunciar = true) {
   rolarParaFim('scroll-local');
   rolarParaFim('scroll-remoto');
   rolarTerminal();
+  atualizarFantasma(); // as branches mudaram — refaz a sugestão do autocompletar
   entrada.focus();
 }
 

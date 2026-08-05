@@ -20,6 +20,8 @@ function novoEstado() {
     remoto: novoRepo(),
     prs: [],
     arquivos: { modificados: [], stage: [] }, // área de trabalho do aluno
+    stash: [], // pilha do git stash: { modificados, stage }
+    worktrees: [], // pastas extras do git worktree: { caminho, branch }
   };
 }
 
@@ -111,17 +113,19 @@ function copiarCommits(origem, destino, pontaId) {
   return faltam; // ids que acabaram de chegar
 }
 
-/* Mescla `pontaOutra` na branch `branchAlvo` de `repo` (cuja ponta é `pontaAtual`). */
-function mesclar(estado, repo, pontaAtual, pontaOutra, branchAlvo, msg) {
+/* Mescla `pontaOutra` na branch `branchAlvo` de `repo` (cuja ponta é `pontaAtual`).
+ * Com `semFastForward`, sempre cria commit de merge (como git merge --no-ff). */
+function mesclar(estado, repo, pontaAtual, pontaOutra, branchAlvo, msg, semFastForward = false) {
   if (ehAncestral(repo, pontaOutra, pontaAtual)) return { tipo: 'ja-atualizado' };
-  if (ehAncestral(repo, pontaAtual, pontaOutra)) {
+  const eraFastForward = ehAncestral(repo, pontaAtual, pontaOutra);
+  if (eraFastForward && !semFastForward) {
     repo.branches[branchAlvo] = pontaOutra;
     return { tipo: 'fast-forward', id: pontaOutra };
   }
   const id = criarCommit(estado, repo, [pontaAtual, pontaOutra], msg, branchAlvo);
   repo.commits[id].autor = 'você'; // quem mescla é quem está no comando (a colega sobrescreve)
   repo.branches[branchAlvo] = id;
-  return { tipo: 'merge', id };
+  return { tipo: 'merge', id, eraFastForward };
 }
 
 /* ---------- comunicação com o origin ---------- */
